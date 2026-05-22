@@ -178,3 +178,32 @@
 
 ### 下一步计划
 - 实现问题三连续调节优化模型，并与问题二离散启停结果做系统对比。
+
+## 2026-05-22 11:09
+### 完成内容
+- 实现 `src/electrician_cup/models/continuous_dispatch.py` 与 `scripts/run_problem3.py`。
+- 完成典型场景下 5 个目标日产量的连续调节优化。
+- 生成问题三的调度 CSV、汇总表和 3 张对比图。
+- 将问题三模型、结果和与问题二的差异写入 `docs/05_solution_record.md`。
+
+### 修改文件
+- src/electrician_cup/models/continuous_dispatch.py
+- scripts/run_problem3.py
+- results/problem3/*
+- reports/figures/problem3_*.png
+- reports/figures/problem3_*.svg
+- docs/05_solution_record.md
+
+### 建模决策
+- 采用严格版 MILP：`u(t)` 二进制 + `r(t)` 连续 + 最小负荷率 `10%`。
+- 连续调节不再使用离散启停的排序法，而是直接用 MILP 捕捉分段线性边际成本。
+- 对购售电依旧施加互斥约束，保持与问题二一致的物理边界。
+
+### 遇到的问题
+- 部分目标产量下的最优解会出现极小数值误差，如 `18.00000001` 等效满负荷小时。
+
+### 解决方式
+- 保留求解精度用于 CSV 复现，在文档解释中统一按工程近似值表述。
+
+### 下一步计划
+- 实现问题四离网运行与储能配置模型，先完成无储能离网场景分析。
