@@ -1,4 +1,4 @@
-"""Shared helpers for paper assets, figures, tables, and validation reports."""
+"""Shared helpers for final paper figures, tables, and validation outputs."""
 
 from __future__ import annotations
 
@@ -49,41 +49,41 @@ class TableSpec:
 
 
 FIGURE_SPECS = [
-    FigureSpec("fig1_1_technical_route", "图1-1", "整体技术路线图", "彩色分层流程图"),
-    FigureSpec("fig2_2_energy_flow_topology", "图2-2", "绿电直连型电氢氨园区能量流拓扑结构", "能源流拓扑图"),
-    FigureSpec("fig5_3_problem1_flowchart", "图5-3", "问题一求解流程图", "流程图"),
-    FigureSpec("fig5_4_power_balance_framework", "图5-4", "功率平衡数学模型框架", "公式关系框架图"),
-    FigureSpec("fig5_5_problem1_power_balance", "图5-5", "典型日功率平衡曲线", "时间序列功率平衡图"),
-    FigureSpec("fig5_6_green_metrics_threshold", "图5-6", "绿电直连指标与阈值对比", "分组柱状图"),
-    FigureSpec("fig6_7_problem2_flowchart", "图6-7", "问题二求解流程图", "流程图"),
-    FigureSpec("fig6_8_problem2_schedule_gantt", "图6-8", "各产量下最优开机时段安排", "横向条形/甘特图"),
-    FigureSpec("fig6_9_problem2_cost_vs_production", "图6-9", "不同日产量下吨氨成本变化趋势", "折线图"),
-    FigureSpec("fig6_10_problem2_cost_boxplot", "图6-10", "24种风光场景下各产量吨氨成本分布", "箱线图"),
-    FigureSpec("fig6_11_problem2_annual_cost_distribution", "图6-11", "全年吨氨成本分布曲线", "排序分布曲线"),
-    FigureSpec("fig7_12_problem3_flowchart", "图7-12", "问题三求解流程图", "流程图"),
-    FigureSpec("fig7_13_problem3_continuous_dispatch", "图7-13", "典型场景连续调度功率曲线与负荷率", "双y轴时间序列图"),
-    FigureSpec("fig7_14_problem3_cost_reduction", "图7-14", "连续调节相对离散调节的成本降低比例", "横向条形图"),
-    FigureSpec("fig7_15_problem3_compliance_comparison", "图7-15", "离散调节与连续调节绿电指标合格情况对比", "分面堆叠柱图"),
-    FigureSpec("fig8_16_problem4_flowchart", "图8-16", "问题四求解流程图", "流程图"),
-    FigureSpec("fig8_17_problem4_offgrid_production", "图8-17", "离网运行各场景产量对比", "并列柱状图"),
-    FigureSpec("fig8_18_problem4_storage_soc", "图8-18", "最大弃电场景储能SOC变化与充放电功率", "双轴图"),
-    FigureSpec("fig8_19_problem4_storage_capacity_cost", "图8-19", "储能容量与产量及吨氨成本的关系", "双y轴曲线图"),
-    FigureSpec("fig8_20_grid_vs_offgrid_radar", "图8-20", "离网与联网运行模式多维度经济性对比", "雷达图"),
+    FigureSpec("fig1_1_technical_route", "图 1-1", "整体技术路线图", "分层流程图"),
+    FigureSpec("fig2_2_energy_flow_topology", "图 2-2", "绿电直连型电氢氨园区能量流拓扑结构", "能量流拓扑图"),
+    FigureSpec("fig5_3_problem1_flowchart", "图 5-3", "问题一求解流程图", "流程图"),
+    FigureSpec("fig5_4_power_balance_framework", "图 5-4", "功率平衡数学模型框架", "模型框架图"),
+    FigureSpec("fig5_5_problem1_power_balance", "图 5-5", "典型日功率平衡曲线", "时间序列功率平衡图"),
+    FigureSpec("fig5_6_green_metrics_threshold", "图 5-6", "绿电直连指标与阈值对比", "分组柱状图"),
+    FigureSpec("fig6_7_problem2_flowchart", "图 6-7", "问题二求解流程图", "流程图"),
+    FigureSpec("fig6_8_problem2_schedule_gantt", "图 6-8", "各产量下最优开机时段安排", "甘特图"),
+    FigureSpec("fig6_9_problem2_cost_vs_production", "图 6-9", "不同日产量下吨氨成本变化趋势", "折线图"),
+    FigureSpec("fig6_10_problem2_cost_boxplot", "图 6-10", "24 种风光场景下各产量吨氨成本分布", "箱线图"),
+    FigureSpec("fig6_11_problem2_annual_cost_distribution", "图 6-11", "全年吨氨成本分布曲线", "排序分布图"),
+    FigureSpec("fig7_12_problem3_flowchart", "图 7-12", "问题三求解流程图", "流程图"),
+    FigureSpec("fig7_13_problem3_continuous_dispatch", "图 7-13", "典型场景连续调度功率曲线与负荷率", "双轴时间序列图"),
+    FigureSpec("fig7_14_problem3_cost_reduction", "图 7-14", "连续调节相对离散调节的成本降低比例", "横向条形图"),
+    FigureSpec("fig7_15_problem3_compliance_comparison", "图 7-15", "离散调节与连续调节绿电指标合格情况对比", "分面堆叠柱图"),
+    FigureSpec("fig8_16_problem4_flowchart", "图 8-16", "问题四求解流程图", "流程图"),
+    FigureSpec("fig8_17_problem4_offgrid_production", "图 8-17", "离网运行各场景产量对比", "并列柱状图"),
+    FigureSpec("fig8_18_problem4_storage_soc", "图 8-18", "最大弃电场景储能 SOC 变化与充放电功率", "双轴图"),
+    FigureSpec("fig8_19_problem4_storage_capacity_cost", "图 8-19", "储能容量与产量及吨氨成本的关系", "双轴曲线图"),
+    FigureSpec("fig8_20_grid_vs_offgrid_radar", "图 8-20", "离网与联网运行模式多维度经济性对比", "雷达图"),
 ]
 
 TABLE_SPECS = [
-    TableSpec("table4_1_symbols", "表4-1", "主要符号说明"),
-    TableSpec("table5_2_problem1_indicators", "表5-2", "问题一典型日运行指标计算结果"),
-    TableSpec("table6_3_problem2_typical_day", "表6-3", "问题二各产量下最优生产方案汇总（典型日）"),
-    TableSpec("table6_4_problem2_annual", "表6-4", "问题二24场景全年分析结果"),
-    TableSpec("table7_5_problem3_annual", "表7-5", "问题三各产量24场景调度结果汇总"),
-    TableSpec("table7_6_problem2_vs_problem3", "表7-6", "问题二与问题三全年吨氨成本对比"),
-    TableSpec("table8_7_grid_offgrid_comparison", "表8-7", "离网与联网运行模式经济性对比"),
+    TableSpec("table4_1_symbols", "表 4-1", "主要符号说明"),
+    TableSpec("table5_2_problem1_indicators", "表 5-2", "问题一典型日运行指标计算结果"),
+    TableSpec("table6_3_problem2_typical_day", "表 6-3", "问题二各产量下最优生产方案汇总（典型日）"),
+    TableSpec("table6_4_problem2_annual", "表 6-4", "问题二 24 场景全年分析结果"),
+    TableSpec("table7_5_problem3_annual", "表 7-5", "问题三各产量 24 场景调度结果汇总"),
+    TableSpec("table7_6_problem2_vs_problem3", "表 7-6", "问题二与问题三全年吨氨成本对比"),
+    TableSpec("table8_7_grid_offgrid_comparison", "表 8-7", "离网与联网运行模式经济性对比"),
 ]
 
 
 def ensure_report_directories() -> dict[str, Path]:
-    """Create final report directories and return their paths."""
+    """Create report directories used by the paper-support pipeline."""
 
     for path in [PNG_DIR, SVG_DIR, TABLE_DIR, PAPER_DIR, CHECK_DIR, FIGURE_BACKUP_DIR]:
         path.mkdir(parents=True, exist_ok=True)
@@ -98,7 +98,7 @@ def ensure_report_directories() -> dict[str, Path]:
 
 
 def backup_existing_figures() -> Path:
-    """Back up the legacy figure directory once before writing final paper figures."""
+    """Back up legacy figure outputs once before generating the paper figures."""
 
     ensure_report_directories()
     backup_dir = FIGURE_BACKUP_DIR / "legacy_before_paper_assets"
@@ -109,6 +109,10 @@ def backup_existing_figures() -> Path:
         for file_path in PNG_DIR.glob("*"):
             if file_path.is_file():
                 shutil.copy2(file_path, backup_dir / file_path.name)
+    if SVG_DIR.exists():
+        for file_path in SVG_DIR.glob("*"):
+            if file_path.is_file():
+                shutil.copy2(file_path, backup_dir / file_path.name)
     return backup_dir
 
 
@@ -116,8 +120,8 @@ def detect_chinese_font() -> str:
     """Return the first available Chinese-capable font name."""
 
     candidates = [
-        "SimHei",
         "Microsoft YaHei",
+        "SimHei",
         "Noto Sans CJK SC",
         "Source Han Sans SC",
         "WenQuanYi Micro Hei",
@@ -129,34 +133,41 @@ def detect_chinese_font() -> str:
     for candidate in candidates:
         if candidate in available:
             return candidate
-    warnings.warn("未检测到明确的中文字体，将退回 matplotlib 默认字体，图中文字可能显示异常。")
+    warnings.warn("未检测到可用中文字体，将退回 matplotlib 默认字体，图中文字可能显示异常。")
     return "DejaVu Sans"
 
 
 def configure_paper_style() -> str:
-    """Configure a consistent matplotlib style for all final paper figures."""
+    """Apply a restrained publication-style matplotlib theme."""
 
     font_name = detect_chinese_font()
     plt.rcParams["font.family"] = "sans-serif"
-    plt.rcParams["font.sans-serif"] = [font_name, "DejaVu Sans"]
-    plt.rcParams["font.size"] = 10
-    plt.rcParams["axes.labelsize"] = 10.5
-    plt.rcParams["xtick.labelsize"] = 9
-    plt.rcParams["ytick.labelsize"] = 9
-    plt.rcParams["legend.fontsize"] = 8.8
+    plt.rcParams["font.sans-serif"] = [font_name, "Arial", "Helvetica", "DejaVu Sans"]
+    plt.rcParams["font.size"] = 9
+    plt.rcParams["axes.labelsize"] = 10
+    plt.rcParams["axes.titlesize"] = 10
+    plt.rcParams["xtick.labelsize"] = 8.8
+    plt.rcParams["ytick.labelsize"] = 8.8
+    plt.rcParams["legend.fontsize"] = 8.2
     plt.rcParams["axes.unicode_minus"] = False
     plt.rcParams["svg.fonttype"] = "none"
     plt.rcParams["pdf.fonttype"] = 42
-    plt.rcParams["axes.linewidth"] = 0.9
+    plt.rcParams["axes.linewidth"] = 0.8
+    plt.rcParams["axes.spines.top"] = False
+    plt.rcParams["axes.spines.right"] = False
+    plt.rcParams["grid.linewidth"] = 0.5
+    plt.rcParams["grid.alpha"] = 0.18
     plt.rcParams["legend.frameon"] = False
     plt.rcParams["figure.facecolor"] = "white"
     plt.rcParams["axes.facecolor"] = "white"
     plt.rcParams["savefig.facecolor"] = "white"
+    plt.rcParams["savefig.edgecolor"] = "white"
+    plt.rcParams["patch.linewidth"] = 0.8
     return font_name
 
 
 def save_paper_figure(fig: plt.Figure, stem: str) -> dict[str, Path]:
-    """Save one figure to the final PNG and SVG output directories."""
+    """Save one figure to final PNG and SVG output directories."""
 
     ensure_report_directories()
     png_path = PNG_DIR / f"{stem}.png"
@@ -168,7 +179,7 @@ def save_paper_figure(fig: plt.Figure, stem: str) -> dict[str, Path]:
 
 
 def load_csv(path: Path) -> pd.DataFrame:
-    """Load a CSV file with a clear error when missing."""
+    """Load a CSV file with a clear missing-file error."""
 
     if not path.exists():
         raise FileNotFoundError(f"缺少结果文件: {path}")
@@ -176,7 +187,7 @@ def load_csv(path: Path) -> pd.DataFrame:
 
 
 def load_pipeline_context() -> dict[str, Any]:
-    """Load the processed datasets and result CSVs used by the paper asset scripts."""
+    """Load processed datasets and model outputs used by the paper asset scripts."""
 
     context: dict[str, Any] = {}
     context["load_profile"] = load_csv(PROCESSED_DIR / "attachment1_load_profile.csv")
@@ -219,9 +230,7 @@ def load_pipeline_context() -> dict[str, Any]:
     context["problem4_with_storage_economic"] = load_csv(
         RESULTS_DIR / "problem4" / "offgrid_with_storage_economic.csv"
     )
-    context["problem4_capacity_sweep"] = load_csv(
-        RESULTS_DIR / "problem4" / "storage_capacity_sweep.csv"
-    )
+    context["problem4_capacity_sweep"] = load_csv(RESULTS_DIR / "problem4" / "storage_capacity_sweep.csv")
     context["problem4_storage_sizing"] = load_csv(RESULTS_DIR / "problem4" / "storage_sizing.csv")
     context["problem4_mode_summary"] = load_csv(RESULTS_DIR / "problem4" / "annual_mode_summary.csv")
     context["problem4_grid_reference_economic"] = load_csv(
@@ -303,7 +312,7 @@ def export_table_bundle(frame: pd.DataFrame, stem: str) -> dict[str, Path]:
 
 
 def contiguous_segments(values: list[int] | np.ndarray) -> list[tuple[int, int]]:
-    """Convert a binary 0/1 sequence to half-open active segments."""
+    """Convert a binary 0/1 sequence into half-open active segments."""
 
     segments: list[tuple[int, int]] = []
     start: int | None = None
@@ -320,7 +329,7 @@ def contiguous_segments(values: list[int] | np.ndarray) -> list[tuple[int, int]]
 
 
 def annual_weighted_ratio(frame: pd.DataFrame, numerator_col: str, denominator_col: str) -> float:
-    """Compute a weighted annual ratio from daily scenario summaries."""
+    """Compute a representative-year weighted ratio from scenario summaries."""
 
     numerator = float((frame[numerator_col] * REPRESENTATIVE_DAYS).sum())
     denominator = float((frame[denominator_col] * REPRESENTATIVE_DAYS).sum())
