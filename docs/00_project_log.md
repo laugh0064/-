@@ -273,3 +273,42 @@
 
 ### 下一步计划
 - 完成结果分析、论文大纲与文献综述，并准备最终汇总脚本。
+
+## 2026-05-22 12:05
+### 完成内容
+- 新增 `scripts/run_all.py`，打通问题一到问题四的全流程运行入口。
+- 新增 `scripts/make_report_assets.py`，生成问题二/三对比、问题四年化汇总和总览表。
+- 新增 `src/electrician_cup/models/optimization_utils.py`，补充最小必要的汇总与选择工具函数。
+- 补齐 `notebooks/` 下 6 个展示型 notebook 占位文件。
+- 完成 `README.md` 扩展版、`docs/08_literature_review.md` 定稿和 `docs/paper_outline.md` 定稿。
+
+### 修改文件
+- scripts/run_all.py
+- scripts/make_report_assets.py
+- src/electrician_cup/models/optimization_utils.py
+- notebooks/01_data_check.ipynb
+- notebooks/02_problem1_baseline.ipynb
+- notebooks/03_problem2_discrete_dispatch.ipynb
+- notebooks/04_problem3_continuous_dispatch.ipynb
+- notebooks/05_problem4_offgrid_storage.ipynb
+- notebooks/06_deep_learning_exploration.ipynb
+- README.md
+- docs/08_literature_review.md
+- docs/paper_outline.md
+- Makefile
+
+### 建模决策
+- 报告汇总脚本只做结果重组与年化统计，不改动既有模型求解逻辑。
+- 文献综述删除了“待正式引用前补全”的占位条目，改为完整可核验文献。
+- notebook 仅承担展示与探索角色，核心逻辑仍全部放在 `src/` 与 `scripts/`。
+
+### 遇到的问题
+- 原收尾阶段缺少总控脚本和统一对比表，README 也不足以支撑完整复现。
+- 部分文献条目此前仍含“待核验”备注，不适合直接进入最终论文材料。
+
+### 解决方式
+- 新增 `run_all.py` 与 `make_report_assets.py`，并将汇总表导出为 CSV、Excel 和 Markdown。
+- 用可核验的期刊页与官方页面信息替换不完整文献记录。
+
+### 下一步计划
+- 运行全流程脚本与测试，检查生成物和 Git 状态，完成阶段提交与最终推送。

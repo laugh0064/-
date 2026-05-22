@@ -1,4 +1,4 @@
-.PHONY: extract p1 p2 p3 p4 all test
+.PHONY: extract p1 p2 p3 p4 assets all test
 
 extract:
 	python scripts/extract_data.py
@@ -14,6 +14,9 @@ p3:
 
 p4:
 	python scripts/run_problem4.py
+
+assets:
+	python scripts/make_report_assets.py
 
 all:
 	python scripts/run_all.py
