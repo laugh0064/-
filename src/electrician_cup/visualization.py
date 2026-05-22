@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+import stat
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -33,6 +35,12 @@ def configure_chinese_font() -> None:
 def save_figure_bundle(fig: plt.Figure, output_path_without_suffix: Path) -> None:
     """Save the same figure as both PNG and SVG."""
     output_path_without_suffix.parent.mkdir(parents=True, exist_ok=True)
+    for path in [
+        output_path_without_suffix.with_suffix(".png"),
+        output_path_without_suffix.with_suffix(".svg"),
+    ]:
+        if path.exists():
+            os.chmod(path, stat.S_IWRITE | stat.S_IREAD)
     fig.patch.set_facecolor("white")
     fig.tight_layout()
     fig.savefig(

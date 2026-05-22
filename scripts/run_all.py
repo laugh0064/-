@@ -1,64 +1,87 @@
-"""Run the full reproducible workflow for problems one to four."""
+"""Run the full reproducible workflow for the final paper support package."""
 
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
+from datetime import datetime
 from pathlib import Path
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-SRC_DIR = PROJECT_ROOT / "src"
-if str(SRC_DIR) not in sys.path:
-    sys.path.insert(0, str(SRC_DIR))
 
-from electrician_cup.models.baseline import run_problem1
-from electrician_cup.models.continuous_dispatch import run_problem3
-from electrician_cup.models.discrete_dispatch import run_problem2
-from electrician_cup.models.offgrid_storage import run_problem4
-from make_report_assets import build_report_assets
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+CHECK_DIR = PROJECT_ROOT / "reports" / "checks"
+
+
+STAGES = [
+    ("00_prepare_data.py", "阶段 00：重建处理数据"),
+    ("01_run_all_models.py", "阶段 01：运行问题一至问题四模型"),
+    ("02_generate_tables.py", "阶段 02：生成核心表格"),
+    ("03_generate_figures.py", "阶段 03：生成最终论文图"),
+    ("05_validate_results.py", "阶段 05：执行一致性检查与灵敏度分析"),
+    ("04_generate_paper_assets.py", "阶段 04：生成论文草稿与公式文档"),
+]
+
+
+def run_stage(script_name: str, label: str) -> dict[str, object]:
+    """Run one pipeline stage and capture its console output."""
+
+    script_path = PROJECT_ROOT / "scripts" / script_name
+    completed = subprocess.run(
+        [sys.executable, str(script_path)],
+        cwd=PROJECT_ROOT,
+        capture_output=True,
+        text=False,
+    )
+    stdout_text = completed.stdout.decode("utf-8", errors="replace").strip()
+    stderr_text = completed.stderr.decode("utf-8", errors="replace").strip()
+    if completed.returncode != 0:
+        raise RuntimeError(
+            f"{label}失败。\nSTDOUT:\n{stdout_text}\nSTDERR:\n{stderr_text}"
+        )
+    return {
+        "script": script_name,
+        "label": label,
+        "returncode": completed.returncode,
+        "stdout": stdout_text,
+    }
 
 
 def main() -> int:
-    """Run all modeling scripts sequentially and export comparison assets."""
-    problem1 = run_problem1()
-    problem2 = run_problem2()
-    problem3 = run_problem3()
-    problem4 = run_problem4()
-    report_assets = build_report_assets()
+    """Run the full workflow and persist a pipeline log."""
+
+    CHECK_DIR.mkdir(parents=True, exist_ok=True)
+    records = []
+    for script_name, label in STAGES:
+        records.append(run_stage(script_name, label))
+
+    log_lines = [
+        "# 全流程运行日志",
+        "",
+        f"- 运行时间：{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
+        f"- 运行目录：`{PROJECT_ROOT}`",
+        "",
+    ]
+    for record in records:
+        log_lines.extend(
+            [
+                f"## {record['label']}",
+                "",
+                f"- 脚本：`scripts/{record['script']}`",
+                f"- 返回码：`{record['returncode']}`",
+                "",
+                "```json",
+                record["stdout"] or "{}",
+                "```",
+                "",
+            ]
+        )
+    (CHECK_DIR / "pipeline_run_log.md").write_text("\n".join(log_lines), encoding="utf-8")
 
     payload = {
-        "problem1_cost_per_ton_yuan_per_t": float(
-            problem1["daily_summary"]["cost_per_ton_yuan_per_t"].iloc[0]
-        ),
-        "problem2_typical_best_compliant_target_tpd": float(
-            report_assets["overall_summary"]
-            .loc[
-                report_assets["overall_summary"]["case_id"] == "problem2_typical_best_compliant",
-                "target_ammonia_tpd",
-            ]
-            .iloc[0]
-        ),
-        "problem2_annual_min_cost_target_tpd": float(
-            report_assets["overall_summary"]
-            .loc[
-                report_assets["overall_summary"]["case_id"] == "problem2_annual_min_cost",
-                "target_ammonia_tpd",
-            ]
-            .iloc[0]
-        ),
-        "problem3_annual_min_cost_target_tpd": float(
-            report_assets["overall_summary"]
-            .loc[
-                report_assets["overall_summary"]["case_id"] == "problem3_annual_min_cost",
-                "target_ammonia_tpd",
-            ]
-            .iloc[0]
-        ),
-        "problem4_annual_ammonia_with_storage_t": float(
-            problem4["with_storage"]["annual_ammonia_t"].sum()
-        ),
-        "problem2_case_count": int(len(problem2["summary"])),
-        "problem3_case_count": int(len(problem3["summary"])),
+        "stage_count": len(records),
+        "log_file": str(CHECK_DIR / "pipeline_run_log.md"),
+        "final_paper_draft": str(PROJECT_ROOT / "reports" / "paper" / "final_paper_draft.md"),
     }
     print(json.dumps(payload, ensure_ascii=False, indent=2))
     return 0

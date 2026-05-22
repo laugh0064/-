@@ -1,0 +1,11 @@
+# 表格清单
+
+| 论文表号 | 文件名 | CSV 路径 | XLSX 路径 | Markdown 路径 | LaTeX 路径 | 是否生成 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 表4-1 | table4_1_symbols | D:\files\电工杯_A题项目\reports\tables\table4_1_symbols.csv | D:\files\电工杯_A题项目\reports\tables\table4_1_symbols.xlsx | D:\files\电工杯_A题项目\reports\tables\table4_1_symbols.md | D:\files\电工杯_A题项目\reports\tables\table4_1_symbols.tex | 是 |
+| 表5-2 | table5_2_problem1_indicators | D:\files\电工杯_A题项目\reports\tables\table5_2_problem1_indicators.csv | D:\files\电工杯_A题项目\reports\tables\table5_2_problem1_indicators.xlsx | D:\files\电工杯_A题项目\reports\tables\table5_2_problem1_indicators.md | D:\files\电工杯_A题项目\reports\tables\table5_2_problem1_indicators.tex | 是 |
+| 表6-3 | table6_3_problem2_typical_day | D:\files\电工杯_A题项目\reports\tables\table6_3_problem2_typical_day.csv | D:\files\电工杯_A题项目\reports\tables\table6_3_problem2_typical_day.xlsx | D:\files\电工杯_A题项目\reports\tables\table6_3_problem2_typical_day.md | D:\files\电工杯_A题项目\reports\tables\table6_3_problem2_typical_day.tex | 是 |
+| 表6-4 | table6_4_problem2_annual | D:\files\电工杯_A题项目\reports\tables\table6_4_problem2_annual.csv | D:\files\电工杯_A题项目\reports\tables\table6_4_problem2_annual.xlsx | D:\files\电工杯_A题项目\reports\tables\table6_4_problem2_annual.md | D:\files\电工杯_A题项目\reports\tables\table6_4_problem2_annual.tex | 是 |
+| 表7-5 | table7_5_problem3_annual | D:\files\电工杯_A题项目\reports\tables\table7_5_problem3_annual.csv | D:\files\电工杯_A题项目\reports\tables\table7_5_problem3_annual.xlsx | D:\files\电工杯_A题项目\reports\tables\table7_5_problem3_annual.md | D:\files\电工杯_A题项目\reports\tables\table7_5_problem3_annual.tex | 是 |
+| 表7-6 | table7_6_problem2_vs_problem3 | D:\files\电工杯_A题项目\reports\tables\table7_6_problem2_vs_problem3.csv | D:\files\电工杯_A题项目\reports\tables\table7_6_problem2_vs_problem3.xlsx | D:\files\电工杯_A题项目\reports\tables\table7_6_problem2_vs_problem3.md | D:\files\电工杯_A题项目\reports\tables\table7_6_problem2_vs_problem3.tex | 是 |
+| 表8-7 | table8_7_grid_offgrid_comparison | D:\files\电工杯_A题项目\reports\tables\table8_7_grid_offgrid_comparison.csv | D:\files\电工杯_A题项目\reports\tables\table8_7_grid_offgrid_comparison.xlsx | D:\files\电工杯_A题项目\reports\tables\table8_7_grid_offgrid_comparison.md | D:\files\电工杯_A题项目\reports\tables\table8_7_grid_offgrid_comparison.tex | 是 |

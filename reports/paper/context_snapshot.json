@@ -1,0 +1,8 @@
+{
+  "problem1_cost_per_ton_yuan_per_t": 4322.337830555556,
+  "problem2_typical_best_compliant_target_tpd": 54,
+  "problem2_annual_min_cost_target_tpd": 36,
+  "problem3_annual_min_cost_target_tpd": 36,
+  "problem4_economic_positive_capacity_mwh": 10,
+  "problem4_technical_capacity_mwh": 160
+}

@@ -1,129 +1,90 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<!-- 由 Microsoft Visio, SVG Export 生成 绘图1.svg problem4_grid_vs_offgrid_cost -->
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events"
-		xmlns:v="http://schemas.microsoft.com/visio/2003/SVGExtensions/" width="8.45598in" height="6.55335in"
-		viewBox="0 0 608.83 471.841" xml:space="preserve" color-interpolation-filters="sRGB" class="st14">
-	<v:documentProperties v:langID="2052" v:viewMarkup="false"/>
-
-	<style type="text/css">
-	<![CDATA[
-		.st1 {fill:#ffffff;stroke:none;stroke-linecap:butt;stroke-width:1}
-		.st2 {fill:#7884b4;stroke:#ffffff;stroke-linecap:butt;stroke-width:1.2}
-		.st3 {fill:#e4ccd8;stroke:#ffffff;stroke-linecap:butt;stroke-width:1.2}
-		.st4 {fill:#0f4d92;stroke:#ffffff;stroke-linecap:butt;stroke-width:1.2}
-		.st5 {fill:none;stroke:none;stroke-linecap:butt;stroke-width:0.75}
-		.st6 {fill:#000000;font-family:微软雅黑;font-size:0.874992em}
-		.st7 {fill:#ffffff;font-family:微软雅黑;font-size:0.916672em;font-weight:bold}
-		.st8 {fill:#000000;font-family:微软雅黑;font-size:1.00001em}
-		.st9 {font-size:1em}
-		.st10 {fill:#000000;font-family:微软雅黑;font-size:0.833336em}
-		.st11 {fill:#7884b4;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
-		.st12 {fill:#0f4d92;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
-		.st13 {fill:#e4ccd8;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
-		.st14 {fill:none;fill-rule:evenodd;font-size:12px;overflow:visible;stroke-linecap:square;stroke-miterlimit:3}
-	]]>
-	</style>
-
-	<g v:mID="0" v:index="1" v:groupContext="foregroundPage">
-		<title>problem4_grid_vs_offgrid_cost</title>
-		<v:pageProperties v:drawingScale="1" v:pageScale="1" v:drawingUnits="19" v:shadowOffsetX="9" v:shadowOffsetY="-9"/>
-		<g id="group1-1" v:mID="1" v:groupContext="group">
-			<title>figure_1</title>
-			<g id="shape2-2" v:mID="2" v:groupContext="shape">
-				<title>工作表.2</title>
-				<rect x="0" y="0" width="608.83" height="471.841" class="st1"/>
-			</g>
-			<g id="group3-4" transform="translate(21.0786,-6.66023)" v:mID="3" v:groupContext="group">
-				<title>axes_1</title>
-				<g id="shape4-5" v:mID="4" v:groupContext="shape" transform="translate(212.873,-198.485)">
-					<title>工作表.4</title>
-					<path d="M274.95 471.84 C279.25 436.85 274.5 401.34 261.16 368.71 C247.81 336.08 226.32 307.42 198.73 285.47
-								 C171.14 263.53 138.38 249.02 103.59 243.36 C68.8 237.69 33.13 241.04 0 253.1 L70.46 446.7 L274.95
-								 471.84 Z" class="st2"/>
-				</g>
-				<g id="shape5-7" v:mID="5" v:groupContext="shape" transform="translate(107.014,-13.2023)">
-					<title>工作表.5</title>
-					<path d="M0 367.98 C22.16 404.64 55.21 433.5 94.53 450.5 C133.85 467.51 177.51 471.84 219.4 462.88 C261.29 453.93
-								 299.36 432.12 328.29 400.52 C357.22 368.93 375.58 329.08 380.81 286.56 L176.32 261.42 L0 367.98
-								 Z" class="st3"/>
-				</g>
-				<g id="shape6-9" v:mID="6" v:groupContext="shape" transform="translate(75.284,-117.066)">
-					<title>工作表.6</title>
-					<path d="M137.59 171.68 C108.99 182.09 83.06 198.71 61.65 220.33 C40.24 241.96 23.88 268.06 13.76 296.76 C3.64
-								 325.46 0 356.04 3.11 386.31 C6.21 416.59 15.99 445.8 31.73 471.84 L208.05 365.28 L137.59 171.68
-								 Z" class="st4"/>
-				</g>
-				<g id="shape7-11" v:mID="7" v:groupContext="shape" transform="translate(494.921,-392.04)">
-					<title>工作表.7</title>
-					<desc>离网无储能</desc>
-					<v:textBlock v:margins="rect(0,0,0,0)"/>
-					<v:textRect cx="26.25" cy="465.541" width="52.5" height="12.6"/>
-					<rect x="0" y="459.241" width="52.5" height="12.6" class="st5"/>
-					<text x="0" y="468.69" class="st6" v:langID="2052"><v:paragraph/><v:tabList/>离网无储能</text>				</g>
-				<g id="shape8-14" v:mID="8" v:groupContext="shape" transform="translate(343.057,-326.931)">
-					<title>工作表.8</title>
-					<desc>32.5%</desc>
-					<v:textBlock v:margins="rect(0,0,0,0)"/>
-					<v:textRect cx="27.5" cy="465.241" width="55" height="13.2"/>
-					<rect x="0" y="458.641" width="55" height="13.2" class="st5"/>
-					<text x="10.63" y="468.54" class="st7" v:langID="2052"><v:paragraph v:horizAlign="1"/><v:tabList/>32.5%</text>				</g>
-				<g id="shape9-17" v:mID="9" v:groupContext="shape" transform="translate(495.671,-362.34)">
-					<title>工作表.9</title>
-					<desc>离网有储能</desc>
-					<v:textBlock v:margins="rect(0,0,0,0)"/>
-					<v:textRect cx="26.25" cy="465.541" width="52.5" height="12.6"/>
-					<rect x="0" y="459.241" width="52.5" height="12.6" class="st5"/>
-					<text x="0" y="468.69" class="st6" v:langID="2052"><v:paragraph/><v:tabList/>离网有储能</text>				</g>
-				<g id="shape10-20" v:mID="10" v:groupContext="shape" transform="translate(285.128,-80.2998)">
-					<title>工作表.10</title>
-					<desc>39.4%</desc>
-					<v:textBlock v:margins="rect(0,0,0,0)"/>
-					<v:textRect cx="27.5" cy="465.241" width="55" height="13.2"/>
-					<rect x="0" y="458.641" width="55" height="13.2" class="st5"/>
-					<text x="10.63" y="468.54" class="st7" v:langID="2052"><v:paragraph v:horizAlign="1"/><v:tabList/>39.4%</text>				</g>
-				<g id="shape11-23" v:mID="11" v:groupContext="shape" transform="translate(494.921,-376.74)">
-					<title>工作表.11</title>
-					<desc>并网同产量参考</desc>
-					<v:textBlock v:margins="rect(0,0,0,0)"/>
-					<v:textRect cx="36.75" cy="465.541" width="73.5" height="12.6"/>
-					<rect x="0" y="459.241" width="73.5" height="12.6" class="st5"/>
-					<text x="0" y="468.69" class="st6" v:langID="2052"><v:paragraph v:horizAlign="2"/><v:tabList/>并网同产量参考</text>				</g>
-				<g id="shape12-26" v:mID="12" v:groupContext="shape" transform="translate(123.717,-263.894)">
-					<title>工作表.12</title>
-					<desc>28.1%</desc>
-					<v:textBlock v:margins="rect(0,0,0,0)"/>
-					<v:textRect cx="27.5" cy="465.241" width="55" height="13.2"/>
-					<rect x="0" y="458.641" width="55" height="13.2" class="st5"/>
-					<text x="10.63" y="468.54" class="st7" v:langID="2052"><v:paragraph v:horizAlign="1"/><v:tabList/>28.1%</text>				</g>
-				<g id="shape13-29" v:mID="13" v:groupContext="shape" transform="translate(187.336,-444.788)">
-					<title>工作表.13</title>
-					<desc>问题四并网与离网经济性对比饼图</desc>
-					<v:textBlock v:margins="rect(0,0,0,0)"/>
-					<v:textRect cx="96" cy="464.641" width="192" height="14.4"/>
-					<rect x="0" y="457.441" width="192" height="14.4" class="st5"/>
-					<text x="6" y="461.04" class="st8" v:langID="2052"><v:paragraph v:horizAlign="1"/><v:tabList/>问题四：并网与离网经济性对比饼<tspan
-								x="90" dy="1.2em" class="st9">图</tspan></text>				</g>
-			</g>
-			<g id="shape14-33" v:mID="14" v:groupContext="shape" transform="translate(85.875,-6)">
-				<title>工作表.14</title>
-				<desc>对应年加权吨氨成本见扇区面积占比与结果表。</desc>
-				<v:textBlock v:margins="rect(0,0,0,0)"/>
-				<v:textRect cx="229.125" cy="465.841" width="458.25" height="12"/>
-				<rect x="0" y="459.841" width="458.25" height="12" class="st5"/>
-				<text x="124.12" y="468.84" class="st10" v:langID="2052"><v:paragraph v:horizAlign="1"/><v:tabList/>对应年加权吨氨成本见扇区面积占比与结果表。</text>			</g>
-		</g>
-		<g id="shape15-36" v:mID="15" v:groupContext="shape" transform="translate(486,-401.625)">
-			<title>工作表.15</title>
-			<rect x="0" y="465.091" width="23.0625" height="6.75" class="st11"/>
-		</g>
-		<g id="shape17-38" v:mID="17" v:groupContext="shape" transform="translate(486,-387)">
-			<title>工作表.17</title>
-			<rect x="0" y="465.091" width="23.0625" height="6.75" class="st12"/>
-		</g>
-		<g id="shape18-40" v:mID="18" v:groupContext="shape" transform="translate(486,-371.25)">
-			<title>工作表.18</title>
-			<rect x="0" y="465.091" width="23.0625" height="6.75" class="st13"/>
-		</g>
-	</g>
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="608.830255pt" height="471.841035pt" viewBox="0 0 608.830255 471.841035" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-01-01T00:00:00</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>matplotlib</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 471.841035 
+L 608.830255 471.841035 
+L 608.830255 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 508.897449 266.695842 
+C 513.199473 231.708376 508.450707 196.195348 495.10719 163.567431 
+C 481.763672 130.939511 460.266717 102.275808 432.680917 80.3292 
+C 405.095117 58.382593 372.3328 43.878909 337.540474 38.21108 
+C 302.748148 32.543263 267.076496 35.898741 233.951428 47.955278 
+L 304.415179 241.552868 
+z
+" style="fill: #7884b4; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 128.092155 348.114392 
+C 150.249976 384.778046 183.301048 413.633451 222.619153 430.641679 
+C 261.937255 447.649906 305.598146 451.978541 347.49048 443.021692 
+C 389.38281 434.064843 427.456392 412.260879 456.381927 380.661731 
+C 485.307462 349.062583 503.66935 309.214773 508.897449 266.695842 
+L 304.415179 241.552868 
+z
+" style="fill: #e4ccd8; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 233.951435 47.955278 
+C 205.355817 58.363228 179.418174 74.978696 158.008283 96.603938 
+C 136.598393 118.229181 120.243344 144.331798 110.122093 173.030143 
+C 100.000841 201.728488 96.362594 232.315981 99.469576 262.587772 
+C 102.576571 292.859565 112.352328 322.070343 128.092155 348.114392 
+L 304.415179 241.552868 
+z
+" style="fill: #0f4d92; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2"/>
+   <g id="text_1">
+    <text style="font-size: 10.5px; font-family: 'Microsoft YaHei', 'SimHei', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Arial Unicode MS', 'DejaVu Sans', sans-serif; text-anchor: start" x="442.942167" y="70.322907" transform="rotate(-0 442.942167 70.322907)">离网无储能</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Microsoft YaHei', 'SimHei', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Arial Unicode MS', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="391.635875" y="134.95007" transform="rotate(-0 391.635875 134.95007)">32.5%</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 10.5px; font-family: 'Microsoft YaHei', 'SimHei', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Arial Unicode MS', 'DejaVu Sans', sans-serif; text-anchor: start" x="350.936503" y="462.030801" transform="rotate(-0 350.936503 462.030801)">离网有储能</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Microsoft YaHei', 'SimHei', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Arial Unicode MS', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="333.706383" y="381.580966" transform="rotate(-0 333.706383 381.580966)">39.4%</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10.5px; font-family: 'Microsoft YaHei', 'SimHei', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Arial Unicode MS', 'DejaVu Sans', sans-serif; text-anchor: end" x="94.578641" y="170.439928" transform="rotate(-0 94.578641 170.439928)">并网同产量参考</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Microsoft YaHei', 'SimHei', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Arial Unicode MS', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="172.295877" y="197.986713" transform="rotate(-0 172.295877 197.986713)">28.1%</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 12px; font-family: 'Microsoft YaHei', 'SimHei', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Arial Unicode MS', 'DejaVu Sans', sans-serif; text-anchor: middle" x="304.415128" y="16.7925" transform="rotate(-0 304.415128 16.7925)">问题四：并网与离网经济性对比饼图</text>
+   </g>
+  </g>
+  <g id="text_8">
+   <text style="font-size: 10px; font-family: 'Microsoft YaHei', 'SimHei', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Arial Unicode MS', 'DejaVu Sans', sans-serif; text-anchor: middle" x="302.830255" y="456.8565" transform="rotate(-0 302.830255 456.8565)">对应年加权吨氨成本见扇区面积占比与结果表。</text>
+  </g>
+ </g>
 </svg>
