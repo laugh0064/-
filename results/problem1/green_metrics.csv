@@ -1,0 +1,2 @@
+﻿self_use_ratio,green_power_ratio,sell_ratio,self_use_ratio_threshold,green_power_ratio_threshold,sell_ratio_threshold,self_use_ratio_pass,green_power_ratio_pass,sell_ratio_pass
+0.28155599156845335,0.692075100229095,0.3592220042157733,0.6,0.3,0.2,False,True,False

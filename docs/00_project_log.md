@@ -112,3 +112,39 @@
 
 ### 下一步计划
 - 实现问题一的满负荷基准运行模型，输出功率曲线、日电量、绿电指标和吨氨成本。
+
+## 2026-05-22 10:46
+### 完成内容
+- 实现 `src/electrician_cup/models/baseline.py`，完成问题一满负荷基准运行模型。
+- 实现 `cost.py`、`visualization.py`，支持运行成本核算和论文图表输出。
+- 实现 `scripts/run_problem1.py`，自动生成问题一结果文件、Excel 表和 PNG/SVG 图。
+- 新增成本和功率平衡测试，累计 `11` 个测试全部通过。
+- 将问题一的建模思路、公式、结果和论文表述写入 `docs/05_solution_record.md`。
+
+### 修改文件
+- src/electrician_cup/cost.py
+- src/electrician_cup/visualization.py
+- src/electrician_cup/models/baseline.py
+- scripts/run_problem1.py
+- src/electrician_cup/validation.py
+- tests/test_cost.py
+- tests/test_power_balance.py
+- docs/05_solution_record.md
+- results/problem1/*
+- reports/tables/problem1_summary.xlsx
+- reports/figures/problem1_*.png
+- reports/figures/problem1_*.svg
+
+### 建模决策
+- 问题一采用“运行成本口径”，不纳入缺失或歧义 CAPEX。
+- 上网电价按附件 8 的统一值 `0.3779 元/kWh` 处理。
+- 风光度电成本按实际发电电量计入，而非仅按自用电量计入。
+
+### 遇到的问题
+- 新能源总发电量高于总负荷，但仍会发生购电与上网并存，容易被误判为公式错误。
+
+### 解决方式
+- 逐小时显式构造 `P_buy(t)` 与 `P_sell(t)`，并记录功率平衡误差列验证时序一致性。
+
+### 下一步计划
+- 实现问题二离散启停模型，先用枚举法精确求解典型场景，再与优化器结果交叉校验。

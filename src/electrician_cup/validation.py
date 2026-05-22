@@ -41,3 +41,19 @@ def summarize_dataset(
         "anomaly_count": anomaly_count,
         "notes": notes,
     }
+
+
+def power_balance_gap(supply_mw: float, demand_mw: float) -> float:
+    """Return the signed power-balance gap in MW."""
+    return float(supply_mw) - float(demand_mw)
+
+
+def max_power_balance_gap(
+    dataframe: pd.DataFrame,
+    supply_columns: Iterable[str],
+    demand_columns: Iterable[str],
+) -> float:
+    """Compute the maximum absolute power-balance gap across all rows."""
+    supply = dataframe[list(supply_columns)].sum(axis=1)
+    demand = dataframe[list(demand_columns)].sum(axis=1)
+    return float((supply - demand).abs().max())
