@@ -247,6 +247,7 @@ def summarize_offgrid_dispatch(
         "annual_hydrogen_kg": float(dispatch["H2_prod_kg"].sum()) * REPRESENTATIVE_DAYS,
         "capacity_utilization_ratio": ammonia_output_t / BASE_PARAMETERS["ammonia_capacity_expanded_tpd"],
         "re_energy_mwh": e_re,
+        "load_energy_mwh": e_load,
         "process_energy_mwh": e_process,
         "curtail_energy_mwh": e_curtail,
         "shortage_energy_mwh": e_shortage,
@@ -452,6 +453,8 @@ def choose_storage_capacity(max_curtail_scenario: pd.DataFrame, without_storage_
     candidate_capacities = np.arange(0.0, upper_bound + 10.0, 10.0)
     records: list[dict[str, float]] = []
     best_dispatch_by_capacity: dict[float, pd.DataFrame] = {}
+    baseline_ammonia_t = float(without_storage_summary["daily_ammonia_t"])
+    baseline_curtail_mwh = float(without_storage_summary["curtail_energy_mwh"])
 
     for capacity in candidate_capacities:
         dispatch = solve_with_storage(max_curtail_scenario, float(capacity))
@@ -460,7 +463,9 @@ def choose_storage_capacity(max_curtail_scenario: pd.DataFrame, without_storage_
             {
                 "battery_capacity_mwh": float(capacity),
                 "daily_ammonia_t": float(dispatch["M_NH3_t"].sum()),
+                "ammonia_gain_t": float(dispatch["M_NH3_t"].sum()) - baseline_ammonia_t,
                 "curtail_energy_mwh": total_energy(dispatch["P_curtail_mw"]),
+                "curtailment_reduction_mwh": baseline_curtail_mwh - total_energy(dispatch["P_curtail_mw"]),
                 "shortage_energy_mwh": total_energy(dispatch["P_shortage_mw"]),
                 "cost_per_ton_yuan_per_t": cost_per_ton(
                     float(dispatch["net_cost_yuan"].sum()),
@@ -473,9 +478,13 @@ def choose_storage_capacity(max_curtail_scenario: pd.DataFrame, without_storage_
 
     sizing_table = pd.DataFrame(records)
     max_ammonia = sizing_table["daily_ammonia_t"].max()
+    min_cost = sizing_table["cost_per_ton_yuan_per_t"].min()
     optimal_capacity = float(
         sizing_table.loc[sizing_table["daily_ammonia_t"] >= max_ammonia - 1e-6, "battery_capacity_mwh"].min()
     )
+    sizing_table["selected_for_problem4"] = sizing_table["battery_capacity_mwh"] == optimal_capacity
+    sizing_table["is_min_cost_capacity"] = sizing_table["cost_per_ton_yuan_per_t"] == min_cost
+    sizing_table["selection_rule"] = "最大弃电场景下，使日产氨量达到上限的最小储能容量"
     return optimal_capacity, sizing_table
 
 

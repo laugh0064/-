@@ -1,8 +1,11 @@
-| case_id | problem | time_scope | operation_mode | production_t | cost_per_ton_yuan_per_t | self_use_ratio | green_power_ratio | sell_ratio | policy_compliant | note |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| problem1_baseline | 问题一 | 典型日 | 并网满负荷 | 36 | 4322.337831 | 0.281556 | 0.692075 | 0.359222 | False | 36 t/day 满负荷基准工况 |
-| problem2_best_compliant | 问题二 | 典型日 | 并网离散启停 | 54 | 4591.272733 | 0.801579 | 0.67298 | 0.099211 | True | 满足三项绿电指标的最低吨氨成本方案 |
-| problem3_best_compliant | 问题三 | 典型日 | 并网连续调节 | 54 | 4528.143514 | 0.853693 | 0.692447 | 0.073154 | True | 满足三项绿电指标的最低吨氨成本方案 |
-| problem4_without_storage | 问题四 | 代表年 | 离网无储能 | 9781.557398 | 4056.313285 |  |  |  | nan | 24 场景加权代表年结果 |
-| problem4_with_storage | 问题四 | 代表年 | 离网 160 MWh 储能 | 10543.20984 | 4917.199693 |  |  |  | nan | 24 场景加权代表年结果 |
-| problem4_grid_reference | 问题四 | 代表年 | 并网等产量参考 | 10543.20984 | 3506.3994 |  |  |  | nan | 与离网有储能相同年产量下的并网参考成本 |
+| case_id | problem | time_scope | operation_mode | target_ammonia_tpd | annual_ammonia_t | cost_per_ton_yuan_per_t | self_use_ratio | green_power_ratio | sell_ratio | all_satisfied_days | partial_satisfied_days | none_satisfied_days | battery_capacity_mwh | policy_status | note |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| problem1_baseline | 问题一 | 典型日 | 并网满负荷 | 36 |  | 4322.337831 | 0.281556 | 0.692075 | 0.359222 |  |  |  | 0 | 典型日仅绿电比例达标 | 36 t/day 满负荷基准工况 |
+| problem2_typical_best_compliant | 问题二 | 典型日 | 并网离散启停 | 54 |  | 4591.272733 | 0.801579 | 0.67298 | 0.099211 |  |  |  | 0 | 三项指标全部满足 | 问题二（1）典型场景下的最低吨氨成本达标方案 |
+| problem2_annual_min_cost | 问题二 | 全年 24 场景 | 并网离散启停 | 36 | 12960 | 4493.822613 | 0.174941 | 0.46665 | 0.41253 | 0 | 315 | 45 | 0 | 全年场景统计口径 | 问题二（2）全年 24 场景下年加权吨氨成本最低 |
+| problem2_annual_most_compliant | 问题二 | 全年 24 场景 | 并网离散启停 | 72 | 25920 | 7182.670437 | 0.912556 | 0.418676 | 0.043722 | 270 | 90 | 0 | 0 | 全年场景统计口径 | 问题二（2）全年三项指标全达标天数最多 |
+| problem3_annual_min_cost | 问题三 | 全年 24 场景 | 并网连续调节 | 36 | 12960.000001 | 4190.910228 | 0.474283 | 0.55029 | 0.262858 | 150 | 210 | 0 | 0 | 全年场景统计口径 | 问题三全年 24 场景下年加权吨氨成本最低 |
+| problem3_annual_most_compliant | 问题三 | 全年 24 场景 | 并网连续调节 | 63 | 22680 | 6412.718442 | 0.91229 | 0.474486 | 0.043855 | 300 | 60 | 0 | 0 | 全年场景统计口径 | 问题三全年三项指标全达标天数最多 |
+| problem4_without_storage | 问题四 | 全年 24 场景 | 离网无储能 |  | 9781.557398 | 4056.313285 |  |  |  |  |  |  | 0 | 离网情形不适用 | 24 场景代表年的离网无储能结果 |
+| problem4_with_storage | 问题四 | 全年 24 场景 | 离网有储能 |  | 10543.20984 | 4917.199693 |  |  |  |  |  |  | 160 | 离网情形不适用 | 最大弃电场景下，使日产氨量达到上限的最小储能容量，选取场景 W4_P1 |
+| problem4_grid_reference | 问题四 | 全年 24 场景 | 并网同产量参考 |  | 10543.20984 | 3506.3994 |  |  |  |  |  |  | 0 | 并网参考 | 与离网有储能相同年产量下的并网成本参照 |

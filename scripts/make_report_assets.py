@@ -19,11 +19,13 @@ from electrician_cup.constants import BASE_PARAMETERS, REPORTS_DIR, RESULTS_DIR
 from electrician_cup.models.optimization_utils import (
     annualize_daily_value,
     select_min_cost_feasible_case,
-    weighted_average,
 )
 
 
 EXCEL_EXPORT_CREATED_AT = datetime(2026, 1, 1, 0, 0, 0)
+REPRESENTATIVE_DAYS = int(BASE_PARAMETERS["representative_days_per_scene"])
+REPRESENTATIVE_YEAR_DAYS = int(BASE_PARAMETERS["representative_year_days"])
+STORAGE_SELECTION_RULE = "最大弃电场景下，使日产氨量达到上限的最小储能容量"
 
 
 def load_required_csv(path: Path) -> pd.DataFrame:
@@ -33,102 +35,147 @@ def load_required_csv(path: Path) -> pd.DataFrame:
     return pd.read_csv(path)
 
 
+def select_annual_min_cost_case(summary: pd.DataFrame) -> pd.Series:
+    """Select the lowest annual weighted cost case."""
+    return summary.sort_values(
+        ["annual_cost_per_ton_yuan_per_t", "target_ammonia_tpd"],
+        ascending=[True, False],
+    ).iloc[0]
+
+
+def select_annual_most_compliant_case(summary: pd.DataFrame) -> pd.Series:
+    """Select the annual case with the best policy-status profile."""
+    return summary.sort_values(
+        [
+            "all_satisfied_days",
+            "none_satisfied_days",
+            "annual_cost_per_ton_yuan_per_t",
+            "target_ammonia_tpd",
+        ],
+        ascending=[False, True, True, False],
+    ).iloc[0]
+
+
 def build_problem23_comparison() -> pd.DataFrame:
-    """Build a side-by-side comparison table for problems two and three."""
+    """Build the annual comparison table for problems two and three."""
     problem2 = load_required_csv(RESULTS_DIR / "problem2" / "summary.csv")
     problem3 = load_required_csv(RESULTS_DIR / "problem3" / "summary.csv")
-    columns_problem2 = [
-        "target_ammonia_tpd",
-        "cost_per_ton_yuan_per_t",
-        "buy_energy_mwh",
-        "sell_energy_mwh",
-        "self_use_ratio",
-        "green_power_ratio",
-        "sell_ratio",
-    ]
-    columns_problem3 = [
-        "target_ammonia_tpd",
-        "cost_per_ton_yuan_per_t",
-        "buy_energy_mwh",
-        "sell_energy_mwh",
-        "self_use_ratio",
-        "green_power_ratio",
-        "sell_ratio",
-        "delta_cost_vs_problem2_yuan_per_t",
-        "delta_self_use_ratio_vs_problem2",
-        "delta_green_power_ratio_vs_problem2",
-        "delta_sell_ratio_vs_problem2",
-    ]
-    return problem2[columns_problem2].merge(
-        problem3[columns_problem3],
+    merged = problem2.merge(
+        problem3,
         on="target_ammonia_tpd",
         suffixes=("_problem2", "_problem3"),
     )
-
-
-def summarize_problem4_mode(frame: pd.DataFrame, label: str) -> dict[str, float | str]:
-    """Aggregate one problem-four mode into annualized metrics."""
-    representative_days = int(BASE_PARAMETERS["representative_days_per_scene"])
-    annual_days = int(BASE_PARAMETERS["representative_year_days"])
-    annual_ammonia_t = annualize_daily_value(frame["daily_ammonia_t"], representative_days)
-    annual_re_mwh = annualize_daily_value(frame["re_energy_mwh"], representative_days)
-    annual_curtail_mwh = annualize_daily_value(frame["curtail_energy_mwh"], representative_days)
-    annual_shortage_mwh = annualize_daily_value(frame["shortage_energy_mwh"], representative_days)
-    annual_cost_yuan = annualize_daily_value(frame["total_cost_yuan"], representative_days)
-    annual_load_served_ratio = weighted_average(
-        frame["load_served_ratio"],
-        frame["re_energy_mwh"].replace(0.0, np.nan).fillna(1.0),
+    merged["delta_annual_cost_problem3_minus_problem2_yuan_per_t"] = (
+        merged["annual_cost_per_ton_yuan_per_t_problem3"]
+        - merged["annual_cost_per_ton_yuan_per_t_problem2"]
     )
+    merged["delta_all_satisfied_days_problem3_minus_problem2"] = (
+        merged["all_satisfied_days_problem3"] - merged["all_satisfied_days_problem2"]
+    )
+    merged["delta_weighted_self_use_ratio_problem3_minus_problem2"] = (
+        merged["weighted_self_use_ratio_problem3"] - merged["weighted_self_use_ratio_problem2"]
+    )
+    merged["delta_weighted_green_power_ratio_problem3_minus_problem2"] = (
+        merged["weighted_green_power_ratio_problem3"]
+        - merged["weighted_green_power_ratio_problem2"]
+    )
+    merged["delta_weighted_sell_ratio_problem3_minus_problem2"] = (
+        merged["weighted_sell_ratio_problem3"] - merged["weighted_sell_ratio_problem2"]
+    )
+    return merged.sort_values("target_ammonia_tpd", ascending=False).reset_index(drop=True)
+
+
+def summarize_problem4_mode(
+    frame: pd.DataFrame,
+    label: str,
+    storage_selection_rule: str,
+    reference_scenario_id: str,
+) -> dict[str, float | int | str]:
+    """Aggregate one problem-four operating mode into annualized metrics."""
+    annual_ammonia_t = annualize_daily_value(frame["daily_ammonia_t"], REPRESENTATIVE_DAYS)
+    annual_re_mwh = annualize_daily_value(frame["re_energy_mwh"], REPRESENTATIVE_DAYS)
+    annual_load_mwh = annualize_daily_value(frame["load_energy_mwh"], REPRESENTATIVE_DAYS)
+    annual_curtail_mwh = annualize_daily_value(frame["curtail_energy_mwh"], REPRESENTATIVE_DAYS)
+    annual_shortage_mwh = annualize_daily_value(frame["shortage_energy_mwh"], REPRESENTATIVE_DAYS)
+    annual_storage_throughput_mwh = annualize_daily_value(
+        frame["storage_throughput_mwh"],
+        REPRESENTATIVE_DAYS,
+    )
+    annual_cost_yuan = annualize_daily_value(frame["total_cost_yuan"], REPRESENTATIVE_DAYS)
+    annual_shortage_hours = int(frame["shortage_hours"].sum() * REPRESENTATIVE_DAYS)
     return {
         "mode": label,
         "battery_capacity_mwh": float(frame["battery_capacity_mwh"].max()),
+        "reference_scenario_id": reference_scenario_id,
+        "storage_selection_rule": storage_selection_rule,
         "annual_ammonia_t": annual_ammonia_t,
         "annual_cost_yuan": annual_cost_yuan,
         "cost_per_ton_yuan_per_t": annual_cost_yuan / annual_ammonia_t if annual_ammonia_t > 0 else np.nan,
         "annual_re_energy_mwh": annual_re_mwh,
+        "annual_load_energy_mwh": annual_load_mwh,
         "annual_curtail_energy_mwh": annual_curtail_mwh,
         "annual_shortage_energy_mwh": annual_shortage_mwh,
-        "annual_shortage_hours": int(frame["shortage_hours"].sum()),
+        "annual_shortage_hours": annual_shortage_hours,
+        "annual_storage_throughput_mwh": annual_storage_throughput_mwh,
         "weighted_re_utilization_ratio": (annual_re_mwh - annual_curtail_mwh) / annual_re_mwh
         if annual_re_mwh > 0
         else np.nan,
         "avg_capacity_utilization_ratio": annual_ammonia_t
-        / (BASE_PARAMETERS["ammonia_capacity_expanded_tpd"] * annual_days),
-        "weighted_load_served_ratio": annual_load_served_ratio,
+        / (BASE_PARAMETERS["ammonia_capacity_expanded_tpd"] * REPRESENTATIVE_YEAR_DAYS),
+        "weighted_load_served_ratio": (annual_load_mwh - annual_shortage_mwh) / annual_load_mwh
+        if annual_load_mwh > 0
+        else np.nan,
     }
 
 
 def build_problem4_annual_summary() -> pd.DataFrame:
     """Build annualized comparison records for problem four."""
-    representative_days = int(BASE_PARAMETERS["representative_days_per_scene"])
     without_storage = load_required_csv(RESULTS_DIR / "problem4" / "offgrid_without_storage.csv")
     with_storage = load_required_csv(RESULTS_DIR / "problem4" / "offgrid_with_storage.csv")
+    max_curtail_scenario_id = str(
+        without_storage.loc[without_storage["curtail_energy_mwh"].idxmax(), "scenario_id"]
+    )
+
     rows = [
-        summarize_problem4_mode(without_storage, "离网无储能"),
-        summarize_problem4_mode(with_storage, "离网有储能"),
+        summarize_problem4_mode(
+            without_storage,
+            label="离网无储能",
+            storage_selection_rule="不适用",
+            reference_scenario_id=max_curtail_scenario_id,
+        ),
+        summarize_problem4_mode(
+            with_storage,
+            label="离网有储能",
+            storage_selection_rule=STORAGE_SELECTION_RULE,
+            reference_scenario_id=max_curtail_scenario_id,
+        ),
     ]
 
-    annual_grid_ammonia_t = annualize_daily_value(with_storage["daily_ammonia_t"], representative_days)
+    annual_grid_ammonia_t = annualize_daily_value(with_storage["daily_ammonia_t"], REPRESENTATIVE_DAYS)
     annual_grid_cost_yuan = float(
         (
             with_storage["grid_connected_cost_per_ton_yuan_per_t"]
             * with_storage["daily_ammonia_t"]
-            * representative_days
+            * REPRESENTATIVE_DAYS
         ).sum()
     )
     rows.append(
         {
-            "mode": "并网等产量参考",
+            "mode": "并网同产量参考",
             "battery_capacity_mwh": 0.0,
+            "reference_scenario_id": max_curtail_scenario_id,
+            "storage_selection_rule": "与离网有储能结果等产量的并网参考成本",
             "annual_ammonia_t": annual_grid_ammonia_t,
             "annual_cost_yuan": annual_grid_cost_yuan,
             "cost_per_ton_yuan_per_t": annual_grid_cost_yuan / annual_grid_ammonia_t
             if annual_grid_ammonia_t > 0
             else np.nan,
             "annual_re_energy_mwh": np.nan,
+            "annual_load_energy_mwh": np.nan,
             "annual_curtail_energy_mwh": np.nan,
             "annual_shortage_energy_mwh": 0.0,
             "annual_shortage_hours": 0,
+            "annual_storage_throughput_mwh": np.nan,
             "weighted_re_utilization_ratio": np.nan,
             "avg_capacity_utilization_ratio": rows[1]["avg_capacity_utilization_ratio"],
             "weighted_load_served_ratio": 1.0,
@@ -141,21 +188,22 @@ def build_overall_summary() -> pd.DataFrame:
     """Build a compact multi-problem summary table for the README and paper."""
     problem1_summary = load_required_csv(RESULTS_DIR / "problem1" / "daily_summary.csv").iloc[0]
     problem1_metrics = load_required_csv(RESULTS_DIR / "problem1" / "green_metrics.csv").iloc[0]
-    problem2_summary = load_required_csv(RESULTS_DIR / "problem2" / "summary.csv")
-    problem3_summary = load_required_csv(RESULTS_DIR / "problem3" / "summary.csv")
+    problem2_typical = load_required_csv(RESULTS_DIR / "problem2" / "typical_summary.csv")
+    problem2_annual = load_required_csv(RESULTS_DIR / "problem2" / "summary.csv")
+    problem3_annual = load_required_csv(RESULTS_DIR / "problem3" / "summary.csv")
     problem4_annual = build_problem4_annual_summary()
 
-    problem2_best = select_min_cost_feasible_case(
-        problem2_summary,
+    problem2_typical_best = select_min_cost_feasible_case(
+        problem2_typical,
         ["self_use_ratio_pass", "green_power_ratio_pass", "sell_ratio_pass"],
     )
-    problem3_best = select_min_cost_feasible_case(
-        problem3_summary,
-        ["self_use_ratio_pass", "green_power_ratio_pass", "sell_ratio_pass"],
-    )
+    problem2_annual_min_cost = select_annual_min_cost_case(problem2_annual)
+    problem2_annual_most_compliant = select_annual_most_compliant_case(problem2_annual)
+    problem3_annual_min_cost = select_annual_min_cost_case(problem3_annual)
+    problem3_annual_most_compliant = select_annual_most_compliant_case(problem3_annual)
     problem4_without = problem4_annual.loc[problem4_annual["mode"] == "离网无储能"].iloc[0]
     problem4_with = problem4_annual.loc[problem4_annual["mode"] == "离网有储能"].iloc[0]
-    problem4_grid = problem4_annual.loc[problem4_annual["mode"] == "并网等产量参考"].iloc[0]
+    problem4_grid = problem4_annual.loc[problem4_annual["mode"] == "并网同产量参考"].iloc[0]
 
     rows = [
         {
@@ -163,82 +211,162 @@ def build_overall_summary() -> pd.DataFrame:
             "problem": "问题一",
             "time_scope": "典型日",
             "operation_mode": "并网满负荷",
-            "production_t": float(problem1_summary["ammonia_output_t"]),
+            "target_ammonia_tpd": float(problem1_summary["ammonia_output_t"]),
+            "annual_ammonia_t": np.nan,
             "cost_per_ton_yuan_per_t": float(problem1_summary["cost_per_ton_yuan_per_t"]),
             "self_use_ratio": float(problem1_metrics["self_use_ratio"]),
             "green_power_ratio": float(problem1_metrics["green_power_ratio"]),
             "sell_ratio": float(problem1_metrics["sell_ratio"]),
-            "policy_compliant": bool(
-                problem1_metrics["self_use_ratio_pass"]
-                and problem1_metrics["green_power_ratio_pass"]
-                and problem1_metrics["sell_ratio_pass"]
-            ),
+            "all_satisfied_days": np.nan,
+            "partial_satisfied_days": np.nan,
+            "none_satisfied_days": np.nan,
+            "battery_capacity_mwh": 0.0,
+            "policy_status": "典型日仅绿电比例达标",
             "note": "36 t/day 满负荷基准工况",
         },
         {
-            "case_id": "problem2_best_compliant",
+            "case_id": "problem2_typical_best_compliant",
             "problem": "问题二",
             "time_scope": "典型日",
             "operation_mode": "并网离散启停",
-            "production_t": float(problem2_best["target_ammonia_tpd"]),
-            "cost_per_ton_yuan_per_t": float(problem2_best["cost_per_ton_yuan_per_t"]),
-            "self_use_ratio": float(problem2_best["self_use_ratio"]),
-            "green_power_ratio": float(problem2_best["green_power_ratio"]),
-            "sell_ratio": float(problem2_best["sell_ratio"]),
-            "policy_compliant": True,
-            "note": "满足三项绿电指标的最低吨氨成本方案",
+            "target_ammonia_tpd": float(problem2_typical_best["target_ammonia_tpd"]),
+            "annual_ammonia_t": np.nan,
+            "cost_per_ton_yuan_per_t": float(problem2_typical_best["cost_per_ton_yuan_per_t"]),
+            "self_use_ratio": float(problem2_typical_best["self_use_ratio"]),
+            "green_power_ratio": float(problem2_typical_best["green_power_ratio"]),
+            "sell_ratio": float(problem2_typical_best["sell_ratio"]),
+            "all_satisfied_days": np.nan,
+            "partial_satisfied_days": np.nan,
+            "none_satisfied_days": np.nan,
+            "battery_capacity_mwh": 0.0,
+            "policy_status": "三项指标全部满足",
+            "note": "问题二（1）典型场景下的最低吨氨成本达标方案",
         },
         {
-            "case_id": "problem3_best_compliant",
+            "case_id": "problem2_annual_min_cost",
+            "problem": "问题二",
+            "time_scope": "全年 24 场景",
+            "operation_mode": "并网离散启停",
+            "target_ammonia_tpd": float(problem2_annual_min_cost["target_ammonia_tpd"]),
+            "annual_ammonia_t": float(problem2_annual_min_cost["annual_total_ammonia_t"]),
+            "cost_per_ton_yuan_per_t": float(problem2_annual_min_cost["annual_cost_per_ton_yuan_per_t"]),
+            "self_use_ratio": float(problem2_annual_min_cost["weighted_self_use_ratio"]),
+            "green_power_ratio": float(problem2_annual_min_cost["weighted_green_power_ratio"]),
+            "sell_ratio": float(problem2_annual_min_cost["weighted_sell_ratio"]),
+            "all_satisfied_days": int(problem2_annual_min_cost["all_satisfied_days"]),
+            "partial_satisfied_days": int(problem2_annual_min_cost["partial_satisfied_days"]),
+            "none_satisfied_days": int(problem2_annual_min_cost["none_satisfied_days"]),
+            "battery_capacity_mwh": 0.0,
+            "policy_status": "全年场景统计口径",
+            "note": "问题二（2）全年 24 场景下年加权吨氨成本最低",
+        },
+        {
+            "case_id": "problem2_annual_most_compliant",
+            "problem": "问题二",
+            "time_scope": "全年 24 场景",
+            "operation_mode": "并网离散启停",
+            "target_ammonia_tpd": float(problem2_annual_most_compliant["target_ammonia_tpd"]),
+            "annual_ammonia_t": float(problem2_annual_most_compliant["annual_total_ammonia_t"]),
+            "cost_per_ton_yuan_per_t": float(problem2_annual_most_compliant["annual_cost_per_ton_yuan_per_t"]),
+            "self_use_ratio": float(problem2_annual_most_compliant["weighted_self_use_ratio"]),
+            "green_power_ratio": float(problem2_annual_most_compliant["weighted_green_power_ratio"]),
+            "sell_ratio": float(problem2_annual_most_compliant["weighted_sell_ratio"]),
+            "all_satisfied_days": int(problem2_annual_most_compliant["all_satisfied_days"]),
+            "partial_satisfied_days": int(problem2_annual_most_compliant["partial_satisfied_days"]),
+            "none_satisfied_days": int(problem2_annual_most_compliant["none_satisfied_days"]),
+            "battery_capacity_mwh": 0.0,
+            "policy_status": "全年场景统计口径",
+            "note": "问题二（2）全年三项指标全达标天数最多",
+        },
+        {
+            "case_id": "problem3_annual_min_cost",
             "problem": "问题三",
-            "time_scope": "典型日",
+            "time_scope": "全年 24 场景",
             "operation_mode": "并网连续调节",
-            "production_t": float(problem3_best["target_ammonia_tpd"]),
-            "cost_per_ton_yuan_per_t": float(problem3_best["cost_per_ton_yuan_per_t"]),
-            "self_use_ratio": float(problem3_best["self_use_ratio"]),
-            "green_power_ratio": float(problem3_best["green_power_ratio"]),
-            "sell_ratio": float(problem3_best["sell_ratio"]),
-            "policy_compliant": True,
-            "note": "满足三项绿电指标的最低吨氨成本方案",
+            "target_ammonia_tpd": float(problem3_annual_min_cost["target_ammonia_tpd"]),
+            "annual_ammonia_t": float(problem3_annual_min_cost["annual_total_ammonia_t"]),
+            "cost_per_ton_yuan_per_t": float(problem3_annual_min_cost["annual_cost_per_ton_yuan_per_t"]),
+            "self_use_ratio": float(problem3_annual_min_cost["weighted_self_use_ratio"]),
+            "green_power_ratio": float(problem3_annual_min_cost["weighted_green_power_ratio"]),
+            "sell_ratio": float(problem3_annual_min_cost["weighted_sell_ratio"]),
+            "all_satisfied_days": int(problem3_annual_min_cost["all_satisfied_days"]),
+            "partial_satisfied_days": int(problem3_annual_min_cost["partial_satisfied_days"]),
+            "none_satisfied_days": int(problem3_annual_min_cost["none_satisfied_days"]),
+            "battery_capacity_mwh": 0.0,
+            "policy_status": "全年场景统计口径",
+            "note": "问题三全年 24 场景下年加权吨氨成本最低",
+        },
+        {
+            "case_id": "problem3_annual_most_compliant",
+            "problem": "问题三",
+            "time_scope": "全年 24 场景",
+            "operation_mode": "并网连续调节",
+            "target_ammonia_tpd": float(problem3_annual_most_compliant["target_ammonia_tpd"]),
+            "annual_ammonia_t": float(problem3_annual_most_compliant["annual_total_ammonia_t"]),
+            "cost_per_ton_yuan_per_t": float(problem3_annual_most_compliant["annual_cost_per_ton_yuan_per_t"]),
+            "self_use_ratio": float(problem3_annual_most_compliant["weighted_self_use_ratio"]),
+            "green_power_ratio": float(problem3_annual_most_compliant["weighted_green_power_ratio"]),
+            "sell_ratio": float(problem3_annual_most_compliant["weighted_sell_ratio"]),
+            "all_satisfied_days": int(problem3_annual_most_compliant["all_satisfied_days"]),
+            "partial_satisfied_days": int(problem3_annual_most_compliant["partial_satisfied_days"]),
+            "none_satisfied_days": int(problem3_annual_most_compliant["none_satisfied_days"]),
+            "battery_capacity_mwh": 0.0,
+            "policy_status": "全年场景统计口径",
+            "note": "问题三全年三项指标全达标天数最多",
         },
         {
             "case_id": "problem4_without_storage",
             "problem": "问题四",
-            "time_scope": "代表年",
+            "time_scope": "全年 24 场景",
             "operation_mode": "离网无储能",
-            "production_t": float(problem4_without["annual_ammonia_t"]),
+            "target_ammonia_tpd": np.nan,
+            "annual_ammonia_t": float(problem4_without["annual_ammonia_t"]),
             "cost_per_ton_yuan_per_t": float(problem4_without["cost_per_ton_yuan_per_t"]),
             "self_use_ratio": np.nan,
             "green_power_ratio": np.nan,
             "sell_ratio": np.nan,
-            "policy_compliant": np.nan,
-            "note": "24 场景加权代表年结果",
+            "all_satisfied_days": np.nan,
+            "partial_satisfied_days": np.nan,
+            "none_satisfied_days": np.nan,
+            "battery_capacity_mwh": float(problem4_without["battery_capacity_mwh"]),
+            "policy_status": "离网情形不适用",
+            "note": "24 场景代表年的离网无储能结果",
         },
         {
             "case_id": "problem4_with_storage",
             "problem": "问题四",
-            "time_scope": "代表年",
-            "operation_mode": "离网 160 MWh 储能",
-            "production_t": float(problem4_with["annual_ammonia_t"]),
+            "time_scope": "全年 24 场景",
+            "operation_mode": "离网有储能",
+            "target_ammonia_tpd": np.nan,
+            "annual_ammonia_t": float(problem4_with["annual_ammonia_t"]),
             "cost_per_ton_yuan_per_t": float(problem4_with["cost_per_ton_yuan_per_t"]),
             "self_use_ratio": np.nan,
             "green_power_ratio": np.nan,
             "sell_ratio": np.nan,
-            "policy_compliant": np.nan,
-            "note": "24 场景加权代表年结果",
+            "all_satisfied_days": np.nan,
+            "partial_satisfied_days": np.nan,
+            "none_satisfied_days": np.nan,
+            "battery_capacity_mwh": float(problem4_with["battery_capacity_mwh"]),
+            "policy_status": "离网情形不适用",
+            "note": f"{STORAGE_SELECTION_RULE}，选取场景 {problem4_with['reference_scenario_id']}",
         },
         {
             "case_id": "problem4_grid_reference",
             "problem": "问题四",
-            "time_scope": "代表年",
-            "operation_mode": "并网等产量参考",
-            "production_t": float(problem4_grid["annual_ammonia_t"]),
+            "time_scope": "全年 24 场景",
+            "operation_mode": "并网同产量参考",
+            "target_ammonia_tpd": np.nan,
+            "annual_ammonia_t": float(problem4_grid["annual_ammonia_t"]),
             "cost_per_ton_yuan_per_t": float(problem4_grid["cost_per_ton_yuan_per_t"]),
             "self_use_ratio": np.nan,
             "green_power_ratio": np.nan,
             "sell_ratio": np.nan,
-            "policy_compliant": np.nan,
-            "note": "与离网有储能相同年产量下的并网参考成本",
+            "all_satisfied_days": np.nan,
+            "partial_satisfied_days": np.nan,
+            "none_satisfied_days": np.nan,
+            "battery_capacity_mwh": 0.0,
+            "policy_status": "并网参考",
+            "note": "与离网有储能相同年产量下的并网成本参照",
         },
     ]
     return pd.DataFrame(rows)
@@ -317,16 +445,26 @@ def main() -> int:
     """Build report assets and print a compact JSON summary."""
     outputs = build_report_assets()
     overall = outputs["overall_summary"]
+    problem4_annual = outputs["problem4_annual_summary"]
     payload = {
         "cases": int(len(overall)),
-        "best_problem2_compliant_tpd": float(
-            overall.loc[overall["case_id"] == "problem2_best_compliant", "production_t"].iloc[0]
+        "problem2_typical_best_compliant_tpd": float(
+            overall.loc[
+                overall["case_id"] == "problem2_typical_best_compliant",
+                "target_ammonia_tpd",
+            ].iloc[0]
         ),
-        "best_problem3_compliant_tpd": float(
-            overall.loc[overall["case_id"] == "problem3_best_compliant", "production_t"].iloc[0]
+        "problem2_annual_min_cost_tpd": float(
+            overall.loc[overall["case_id"] == "problem2_annual_min_cost", "target_ammonia_tpd"].iloc[0]
         ),
-        "problem4_storage_mode": str(
-            overall.loc[overall["case_id"] == "problem4_with_storage", "operation_mode"].iloc[0]
+        "problem3_annual_min_cost_tpd": float(
+            overall.loc[overall["case_id"] == "problem3_annual_min_cost", "target_ammonia_tpd"].iloc[0]
+        ),
+        "problem4_selected_storage_capacity_mwh": float(
+            problem4_annual.loc[
+                problem4_annual["mode"] == "离网有储能",
+                "battery_capacity_mwh",
+            ].iloc[0]
         ),
     }
     print(json.dumps(payload, ensure_ascii=False, indent=2))

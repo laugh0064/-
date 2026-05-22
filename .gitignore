@@ -39,3 +39,6 @@ data/interim/*.txt
 
 # Optional local exports
 reports/logs/*.txt
+
+# Local skill references used during development should stay out of the public repo
+skills/

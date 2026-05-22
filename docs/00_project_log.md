@@ -344,3 +344,47 @@
 
 ### 下一步计划
 - 提交最终修复，检查工作区并推送到 GitHub 远程仓库。
+## 2026-05-22 15:05
+### 完成内容
+- 按题面重新核对并修正问题二、问题三和问题四的结果口径。
+- 问题二改为“典型日子问题 + 全年 24 场景子问题”双层输出。
+- 问题三改为全年 24 场景统计，并确认 `72 t/day` 档与问题二一致属于模型必然结果。
+- 修正问题四年度统计口径，补充储能选型规则说明，并重跑全部结果。
+- 重写结果汇总脚本，生成新的 `problem2_problem3_comparison.csv`、`problem4_annual_summary.csv` 和 `overall_summary.csv`。
+
+### 修改文件
+- src/electrician_cup/models/optimization_utils.py
+- src/electrician_cup/models/discrete_dispatch.py
+- src/electrician_cup/models/continuous_dispatch.py
+- src/electrician_cup/models/offgrid_storage.py
+- src/electrician_cup/visualization.py
+- scripts/make_report_assets.py
+- scripts/run_all.py
+- docs/03_model_assumptions.md
+- docs/05_solution_record.md
+- docs/06_results_analysis.md
+- docs/paper_outline.md
+- README.md
+- results/problem2/*
+- results/problem3/*
+- results/problem4/*
+- results/comparisons/*
+
+### 建模决策
+- 问题二和问题三的正式比较以全年 24 场景、360 天代表年口径为准。
+- 问题四储能配置采用“最大弃电场景下，使日产氨量达到上限的最小储能容量”作为正式口径。
+- 对于题面未给出的储能功率投资参数，继续保留 1C 工程化假设，不额外虚构参数。
+
+### 遇到的问题
+- 原汇总脚本仍按旧版典型日字段读取问题二、问题三结果。
+- 问题四年度汇总中存在缺电小时未年化、负荷满足率加权口径不正确的问题。
+- 并行运行问题二和问题三时，问题三会早于问题二读取 `typical_summary.csv`。
+
+### 解决方式
+- 重写 `scripts/make_report_assets.py`，分别读取典型日和全年汇总结果。
+- 在问题四场景汇总中新增 `load_energy_mwh` 字段，并按全年口径重算负荷满足率和缺电小时。
+- 将全流程校验改为顺序执行 `run_problem2 -> run_problem3 -> run_problem4 -> make_report_assets`。
+
+### 下一步计划
+- 运行测试并检查 Git 状态。
+- 完成最终提交并推送到 GitHub 远程仓库。

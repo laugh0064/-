@@ -30,19 +30,27 @@ def main() -> int:
         "problem1_cost_per_ton_yuan_per_t": float(
             problem1["daily_summary"]["cost_per_ton_yuan_per_t"].iloc[0]
         ),
-        "problem2_best_compliant_target_tpd": float(
+        "problem2_typical_best_compliant_target_tpd": float(
             report_assets["overall_summary"]
             .loc[
-                report_assets["overall_summary"]["case_id"] == "problem2_best_compliant",
-                "production_t",
+                report_assets["overall_summary"]["case_id"] == "problem2_typical_best_compliant",
+                "target_ammonia_tpd",
             ]
             .iloc[0]
         ),
-        "problem3_best_compliant_target_tpd": float(
+        "problem2_annual_min_cost_target_tpd": float(
             report_assets["overall_summary"]
             .loc[
-                report_assets["overall_summary"]["case_id"] == "problem3_best_compliant",
-                "production_t",
+                report_assets["overall_summary"]["case_id"] == "problem2_annual_min_cost",
+                "target_ammonia_tpd",
+            ]
+            .iloc[0]
+        ),
+        "problem3_annual_min_cost_target_tpd": float(
+            report_assets["overall_summary"]
+            .loc[
+                report_assets["overall_summary"]["case_id"] == "problem3_annual_min_cost",
+                "target_ammonia_tpd",
             ]
             .iloc[0]
         ),

@@ -254,3 +254,13 @@ make test
 - 题意理解、假设、公式、结果、分析、文献、论文大纲分文件保存
 - 所有关键结果均由脚本直接生成，不依赖手工修改 Excel
 - 图表和表格命名规范，可直接用于正文、附录和答辩展示
+## 2026-05-22 题面一致性修订
+
+- 问题二已严格拆分为：
+  - 典型日离散启停优化 `results/problem2/typical_summary.csv`
+  - 全年 24 场景离散启停统计 `results/problem2/summary.csv`
+- 问题三已按全年 24 场景重新统计，核心结果以 `results/problem3/summary.csv` 为准。
+- 问题四的储能配置口径已明确为：
+  - 在最大弃电场景下，使日产氨量达到上限的最小储能容量；
+  - 当前结果为 `160 MWh`，详见 `results/problem4/storage_sizing.csv` 和 `results/comparisons/problem4_annual_summary.csv`。
+- 全流程结果请以 `python scripts/run_all.py` 重新生成的 `results/comparisons/overall_summary.csv` 为最终汇总口径。

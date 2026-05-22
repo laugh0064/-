@@ -10,6 +10,7 @@ import pandas as pd
 
 def configure_chinese_font() -> None:
     """Configure a reasonable Chinese-capable sans-serif font fallback list."""
+    plt.rcParams["font.family"] = "sans-serif"
     plt.rcParams["font.sans-serif"] = [
         "Microsoft YaHei",
         "SimHei",
@@ -18,6 +19,13 @@ def configure_chinese_font() -> None:
         "Arial Unicode MS",
         "DejaVu Sans",
     ]
+    plt.rcParams["svg.fonttype"] = "none"
+    plt.rcParams["pdf.fonttype"] = 42
+    plt.rcParams["font.size"] = 10
+    plt.rcParams["axes.linewidth"] = 0.9
+    plt.rcParams["axes.spines.right"] = False
+    plt.rcParams["axes.spines.top"] = False
+    plt.rcParams["legend.frameon"] = False
     plt.rcParams["axes.unicode_minus"] = False
     plt.rcParams["svg.hashsalt"] = "electrician-cup"
 
@@ -25,6 +33,7 @@ def configure_chinese_font() -> None:
 def save_figure_bundle(fig: plt.Figure, output_path_without_suffix: Path) -> None:
     """Save the same figure as both PNG and SVG."""
     output_path_without_suffix.parent.mkdir(parents=True, exist_ok=True)
+    fig.patch.set_facecolor("white")
     fig.tight_layout()
     fig.savefig(
         output_path_without_suffix.with_suffix(".png"),
