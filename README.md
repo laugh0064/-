@@ -43,11 +43,13 @@ conda activate electrician-cup
 ## 数据放置方式
 - 原始题目数据请放置到 `data/raw/`
 - 若本机已有外部资料目录，可在后续数据抽取脚本中从外部路径复制或解析
+- 当前机器可直接使用：
+  `D:\files\电工杯\2026年电工杯竞赛赛题\A题`
 - `data/raw/` 默认加入 `.gitignore`，仅保留说明文件
 
 ## 计划中的运行方式
 ```bash
-python scripts/extract_data.py
+python scripts/extract_data.py --source-path "D:\files\电工杯\2026年电工杯竞赛赛题\A题"
 python scripts/run_problem1.py
 python scripts/run_problem2.py
 python scripts/run_problem3.py

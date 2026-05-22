@@ -1,0 +1,11 @@
+{
+  "load_profile": "data\\processed\\attachment1_load_profile.csv",
+  "typical_re_profile": "data\\processed\\attachment2_typical_re_profile.csv",
+  "wind_scenarios": "data\\processed\\attachment3_wind_scenarios.csv",
+  "pv_scenarios": "data\\processed\\attachment4_pv_scenarios.csv",
+  "generation_hydrogen_params": "data\\processed\\attachment5_generation_hydrogen_params.csv",
+  "storage_ammonia_params": "data\\processed\\attachment6_storage_ammonia_params.csv",
+  "sell_price_table": "data\\processed\\attachment8_sell_price_table.csv",
+  "buy_price_schedule": "data\\processed\\attachment7_buy_price_schedule.csv",
+  "buy_price_hourly": "data\\processed\\attachment7_buy_price_hourly.csv"
+}

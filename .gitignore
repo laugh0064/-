@@ -34,5 +34,8 @@ tmp/
 data/raw/*
 !data/raw/README.md
 
+# Derived text copied from the original PDF should also stay local by default
+data/interim/*.txt
+
 # Optional local exports
 reports/logs/*.txt

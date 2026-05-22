@@ -1,0 +1,10 @@
+﻿attachment_id,file_name,file_type,size_bytes,path
+attachment1_load_curve,附件1：园区典型日常规电负荷标幺功率曲线.xlsx,.xlsx,10307,data\raw\A题\附件1：园区典型日常规电负荷标幺功率曲线.xlsx
+attachment2_typical_re_curve,附件2：典型日风电、光伏标幺功率表.xlsx,.xlsx,10505,data\raw\A题\附件2：典型日风电、光伏标幺功率表.xlsx
+attachment3_wind_scenarios,附件3：园区6种场景的风电标幺功率表.xlsx,.xlsx,11254,data\raw\A题\附件3：园区6种场景的风电标幺功率表.xlsx
+attachment4_pv_scenarios,附件4：园区4种场景的光伏标幺功率表.xlsx,.xlsx,10670,data\raw\A题\附件4：园区4种场景的光伏标幺功率表.xlsx
+attachment5_generation_hydrogen_params,附件5：风光发电与制氢设备技术参数.xlsx,.xlsx,10198,data\raw\A题\附件5：风光发电与制氢设备技术参数.xlsx
+attachment6_storage_ammonia_params,附件6：储能设备和合成氨装置技术参数.xlsx,.xlsx,10281,data\raw\A题\附件6：储能设备和合成氨装置技术参数.xlsx
+attachment7_buy_price,附件7：分时电价表.xlsx,.xlsx,10008,data\raw\A题\附件7：分时电价表.xlsx
+attachment8_sell_price,附件8：风电、光伏余电上网电价.xlsx,.xlsx,9907,data\raw\A题\附件8：风电、光伏余电上网电价.xlsx
+problem_statement_pdf,A题.pdf,.pdf,205629,data\raw\A题\A题.pdf

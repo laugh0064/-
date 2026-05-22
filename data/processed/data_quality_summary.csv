@@ -1,0 +1,10 @@
+﻿dataset_id,output_filename,rows,columns,field_units,time_granularity,missing_values,anomaly_rule,anomaly_count,notes
+buy_price_hourly,attachment7_buy_price_hourly.csv,24,3,hour:h index; price_band:text; buy_price_yuan_per_kwh:yuan/kWh,1 h,0,buy_price_yuan_per_kwh >= 0,0,由附件 7 扩展得到的 24 小时分时电价序列。
+buy_price_schedule,attachment7_buy_price_schedule.csv,3,2,time_period:text; buy_price_yuan_per_kwh:yuan/kWh,time-band definition,0,buy_price_yuan_per_kwh >= 0,0,原始分时电价表。
+generation_hydrogen_params,attachment5_generation_hydrogen_params.csv,20,5,metric:text; component:text; raw_value:text; numeric_values:text; value_numeric:mixed,static parameter,8,参数表仅做结构化整理，不做统一数值阈值筛查,0,包含风电、光伏、碱性电解槽、PEM 电解槽的成本、寿命、效率等参数。
+load_profile,attachment1_load_profile.csv,24,3,hour:h index; period:text; load_pu:p.u.,1 h,0,0 <= load_pu <= 1,0,常规电负荷为标幺值，后续需结合题面峰值 6 MW 还原。
+pv_scenarios,attachment4_pv_scenarios.csv,24,6,hour:h index; period:text; pv_scenario_1:p.u.; pv_scenario_2:p.u.; pv_scenario_3:p.u.; pv_scenario_4:p.u.,1 h,0,0 <= pv scenario values <= 1,0,4 类光伏典型场景。
+sell_price_table,attachment8_sell_price_table.csv,2,3,source_type:text; sell_price_yuan_per_kwh:yuan/kWh; note:text,static parameter,0,sell_price_yuan_per_kwh >= 0,0,风电与光伏余电上网电价。
+storage_ammonia_params,attachment6_storage_ammonia_params.csv,12,5,metric:text; component:text; raw_value:text; numeric_values:text; value_numeric:mixed,static parameter,5,参数表仅做结构化整理，不做统一数值阈值筛查,0,包含储能与合成氨装置投资、运维、寿命和能耗参数。
+typical_re_profile,attachment2_typical_re_profile.csv,24,4,hour:h index; period:text; wind_pu:p.u.; pv_pu:p.u.,1 h,0,"0 <= wind_pu, pv_pu <= 1",0,用于问题一典型风光场景。
+wind_scenarios,attachment3_wind_scenarios.csv,24,8,hour:h index; period:text; wind_scenario_1:p.u.; wind_scenario_2:p.u.; wind_scenario_3:p.u.; wind_scenario_4:p.u.; wind_scenario_5:p.u.; wind_scenario_6:p.u.,1 h,0,0 <= wind scenario values <= 1,0,6 类风电典型场景，后续与光伏 4 场景组合为 24 个场景。
