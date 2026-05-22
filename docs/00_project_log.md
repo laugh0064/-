@@ -148,3 +148,33 @@
 
 ### 下一步计划
 - 实现问题二离散启停模型，先用枚举法精确求解典型场景，再与优化器结果交叉校验。
+
+## 2026-05-22 10:58
+### 完成内容
+- 实现 `src/electrician_cup/models/discrete_dispatch.py` 和 `scripts/run_problem2.py`。
+- 完成典型风光场景下 5 个目标日产量的离散启停优化。
+- 同时给出增量成本精确解和 PuLP-MILP 校验解，并处理购售电互斥约束。
+- 生成问题二的调度 CSV、汇总表和 3 张论文图。
+- 将问题二的模型、结果和解释写入 `docs/05_solution_record.md`。
+
+### 修改文件
+- src/electrician_cup/models/discrete_dispatch.py
+- scripts/run_problem2.py
+- results/problem2/*
+- reports/figures/problem2_*.png
+- reports/figures/problem2_*.svg
+- docs/05_solution_record.md
+
+### 建模决策
+- 典型场景下的问题二可分解为按小时独立叠加的线性成本选择问题，因此采用增量成本排序法直接得到全局最优。
+- 使用 PuLP 复核时加入购售电互斥二进制变量，避免出现“低价买电高价卖电”的无界套利假象。
+- 对出现多重最优解的 `36 t/day` 档，仅要求最优目标值一致，不强行要求开机序列完全相同。
+
+### 遇到的问题
+- 初始 MILP 未限制同一时段不能同时购电和售电，导致模型无界。
+
+### 解决方式
+- 增加并网方向二进制变量和大 M 约束，强制同一小时只能处于购电或上网状态之一。
+
+### 下一步计划
+- 实现问题三连续调节优化模型，并与问题二离散启停结果做系统对比。
