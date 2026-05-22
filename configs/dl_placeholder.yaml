@@ -1,3 +1,16 @@
 problem:
   id: dl
   name: 深度学习扩展占位
+  primary_use_cases:
+    - problem2_discrete_dispatch
+    - problem3_continuous_dispatch
+    - problem4_offgrid_storage
+  expert_data_source:
+    - results/problem2
+    - results/problem3
+    - results/problem4
+  scenario_augmentation:
+    wind_scale_range: [0.8, 1.2]
+    pv_scale_range: [0.8, 1.2]
+    load_noise_ratio: 0.05
+    price_noise_ratio: 0.05
