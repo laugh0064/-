@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from pathlib import Path
 
 import numpy as np
@@ -19,6 +20,9 @@ from electrician_cup.formulas import (
 from electrician_cup.metrics import cost_per_ton, green_metric_compliance, total_energy
 from electrician_cup.validation import max_power_balance_gap, power_balance_gap
 from electrician_cup.visualization import plot_problem1_buy_sell, plot_problem1_power_balance
+
+
+EXCEL_EXPORT_CREATED_AT = datetime(2026, 1, 1, 0, 0, 0)
 
 
 def build_problem1_dispatch() -> pd.DataFrame:
@@ -164,7 +168,8 @@ def export_problem1_results(
     )
 
     excel_path = reports_dir / "tables" / "problem1_summary.xlsx"
-    with pd.ExcelWriter(excel_path) as writer:
+    with pd.ExcelWriter(excel_path, engine="xlsxwriter") as writer:
+        writer.book.set_properties({"created": EXCEL_EXPORT_CREATED_AT})
         dispatch.to_excel(writer, sheet_name="hourly_dispatch", index=False)
         daily_summary.to_excel(writer, sheet_name="daily_summary", index=False)
         green_metrics_summary.to_excel(writer, sheet_name="green_metrics", index=False)

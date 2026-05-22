@@ -312,3 +312,35 @@
 
 ### 下一步计划
 - 运行全流程脚本与测试，检查生成物和 Git 状态，完成阶段提交与最终推送。
+
+## 2026-05-22 12:24
+### 完成内容
+- 修复 `SVG` 图和 `Excel` 表导出中的非确定性元数据问题。
+- 在 `src/electrician_cup/visualization.py` 中固定 `svg.hashsalt` 与导出元数据。
+- 在问题一 Excel 导出和总览 Excel 导出中固定工作簿创建时间。
+- 连续两次执行 `python scripts/run_all.py`，校验 `PNG/SVG/XLSX` 共 `26` 个文件哈希完全一致。
+- 重新执行 `python -m pytest -q`，`11` 个测试全部通过。
+
+### 修改文件
+- src/electrician_cup/visualization.py
+- src/electrician_cup/models/baseline.py
+- scripts/make_report_assets.py
+- reports/figures/*.png
+- reports/figures/*.svg
+- reports/tables/problem1_summary.xlsx
+- reports/tables/overall_comparison.xlsx
+
+### 建模决策
+- 将“结果可复现”扩展为“数值一致且导出文件字节稳定”，避免图表和 Excel 因时间戳导致重复提交噪声。
+- 不改变任何模型目标、约束和求解逻辑，只修正导出层的确定性。
+
+### 遇到的问题
+- 首次重跑后，`SVG` 与 `XLSX` 文件因日期元数据和内部随机哈希而发生无意义变动。
+
+### 解决方式
+- 固定 `SVG` 的 hash salt 和日期元数据。
+- 固定 `Excel` 工作簿的创建时间，并重新导出全部图表与表格。
+- 用两轮全流程运行后的文件哈希比对验证导出稳定性。
+
+### 下一步计划
+- 提交最终修复，检查工作区并推送到 GitHub 远程仓库。

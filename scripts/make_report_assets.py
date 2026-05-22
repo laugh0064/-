@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import sys
+from datetime import datetime
 from pathlib import Path
 
 import numpy as np
@@ -20,6 +21,9 @@ from electrician_cup.models.optimization_utils import (
     select_min_cost_feasible_case,
     weighted_average,
 )
+
+
+EXCEL_EXPORT_CREATED_AT = datetime(2026, 1, 1, 0, 0, 0)
 
 
 def load_required_csv(path: Path) -> pd.DataFrame:
@@ -288,7 +292,11 @@ def build_report_assets(
         encoding="utf-8-sig",
     )
 
-    with pd.ExcelWriter(reports_dir / "tables" / "overall_comparison.xlsx") as writer:
+    with pd.ExcelWriter(
+        reports_dir / "tables" / "overall_comparison.xlsx",
+        engine="xlsxwriter",
+    ) as writer:
+        writer.book.set_properties({"created": EXCEL_EXPORT_CREATED_AT})
         overall_summary.to_excel(writer, sheet_name="overall_summary", index=False)
         problem23_comparison.to_excel(writer, sheet_name="problem2_vs_problem3", index=False)
         problem4_annual_summary.to_excel(writer, sheet_name="problem4_annual", index=False)

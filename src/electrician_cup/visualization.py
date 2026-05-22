@@ -19,14 +19,24 @@ def configure_chinese_font() -> None:
         "DejaVu Sans",
     ]
     plt.rcParams["axes.unicode_minus"] = False
+    plt.rcParams["svg.hashsalt"] = "electrician-cup"
 
 
 def save_figure_bundle(fig: plt.Figure, output_path_without_suffix: Path) -> None:
     """Save the same figure as both PNG and SVG."""
     output_path_without_suffix.parent.mkdir(parents=True, exist_ok=True)
     fig.tight_layout()
-    fig.savefig(output_path_without_suffix.with_suffix(".png"), dpi=300, bbox_inches="tight")
-    fig.savefig(output_path_without_suffix.with_suffix(".svg"), bbox_inches="tight")
+    fig.savefig(
+        output_path_without_suffix.with_suffix(".png"),
+        dpi=300,
+        bbox_inches="tight",
+        metadata={"Software": "matplotlib"},
+    )
+    fig.savefig(
+        output_path_without_suffix.with_suffix(".svg"),
+        bbox_inches="tight",
+        metadata={"Date": "2026-01-01T00:00:00", "Creator": "matplotlib"},
+    )
     plt.close(fig)
 
 
