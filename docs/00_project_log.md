@@ -75,3 +75,40 @@
 
 ### 下一步计划
 - 基于题面正文和附件参数整理问题理解、变量体系和统一假设。
+
+## 2026-05-22 10:36
+### 完成内容
+- 基于题面 PDF 与附件参数完成 `docs/01_problem_understanding.md`。
+- 在 `docs/03_model_assumptions.md` 中统一时间尺度、单位、线性扩容规则、绿电指标口径和成本边界。
+- 在 `docs/04_mathematical_models.md` 中登记变量体系和基础关系式。
+- 将额定参数、政策阈值和代表天数写入 `configs/base.yaml` 与 `src/electrician_cup/constants.py`。
+- 新增 `formulas.py`、`metrics.py` 以及对应测试。
+
+### 修改文件
+- configs/base.yaml
+- configs/problem2.yaml
+- configs/problem3.yaml
+- configs/problem4.yaml
+- docs/01_problem_understanding.md
+- docs/03_model_assumptions.md
+- docs/04_mathematical_models.md
+- src/electrician_cup/constants.py
+- src/electrician_cup/formulas.py
+- src/electrician_cup/metrics.py
+- tests/test_metrics.py
+
+### 建模决策
+- 采用题面与附件一致的线性电-氢-氨转换口径，不提前引入非线性效率曲线。
+- 将问题二至问题四的“全年”统一解释为 24 场景 × 15 天 = 360 天代表年。
+- 对缺失的 CAPEX 参数和歧义成本单位采取“保留原文、后续单列说明”的策略。
+
+### 遇到的问题
+- 附件 6 中合成氨装置投资成本单位存在歧义。
+- 电解槽只给出运维和效率，没有直接给出投资成本。
+
+### 解决方式
+- 在配置和文档中显式保留原始单位，并将其列为成本边界限制条件。
+- 先锁定可直接使用的运行成本参数，为问题一到问题三的基准结果服务。
+
+### 下一步计划
+- 实现问题一的满负荷基准运行模型，输出功率曲线、日电量、绿电指标和吨氨成本。

@@ -1,3 +1,6 @@
 problem:
   id: 3
   name: 连续调节优化模型
+  target_ammonia_outputs_tpd: [72, 63, 54, 45, 36]
+  load_ratio_min_when_online: 0.10
+  load_ratio_max: 1.00

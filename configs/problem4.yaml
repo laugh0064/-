@@ -1,3 +1,8 @@
 problem:
   id: 4
   name: 离网运行与储能配置模型
+  scenario_count_wind: 6
+  scenario_count_pv: 4
+  scenario_count_total: 24
+  representative_days_per_scene: 15
+  load_ratio_min_when_online: 0.10

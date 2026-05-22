@@ -1,8 +1,12 @@
 project:
   name: electrician_cup_a
   timezone: Asia/Shanghai
-  time_horizon_hours: 24
-  time_step_hours: 1
+  representative_days_per_scene: 15
+  representative_year_days: 360
+
+time:
+  horizon_hours: 24
+  step_hours: 1
 
 paths:
   raw_data_dir: data/raw
@@ -17,5 +21,78 @@ units:
   hydrogen_mass: kg
   ammonia_mass: t
 
-data_source:
-  external_a_problem_dir: null
+plant:
+  ammonia_capacity_initial_tpd: 36.0
+  ammonia_capacity_expanded_tpd: 72.0
+  capacity_scale_factor_expanded: 2.0
+  conventional_load_peak_mw: 6.0
+  wind_capacity_mw: 40.0
+  pv_capacity_mw: 64.0
+
+electrolyzer:
+  alk:
+    rated_power_mw: 10.0
+    hydrogen_rate_kg_per_h: 140.0
+    efficiency_pct: 70.0
+    specific_electricity_raw_kwh_per_kg: 50.0
+    specific_electricity_actual_kwh_per_kg: 71.428571
+    om_yuan_per_kwh: 0.1
+    lifetime_years: 30
+  pem:
+    rated_power_mw: 10.0
+    hydrogen_rate_kg_per_h: 160.0
+    efficiency_pct: 80.0
+    specific_electricity_raw_kwh_per_kg: 50.0
+    specific_electricity_actual_kwh_per_kg: 62.5
+    om_yuan_per_kwh: 0.15
+    lifetime_years: 30
+
+ammonia:
+  rated_power_mw: 0.75
+  output_t_per_h: 1.5
+  specific_electricity_kwh_per_kg: 0.5
+  specific_electricity_mwh_per_t: 0.5
+  hydrogen_consumption_kg_per_kg: 0.2
+  hydrogen_consumption_kg_per_t: 200.0
+  om_yuan_per_kwh: 0.002
+  investment_yuan_per_kg_h2: 60000.0
+  investment_unit_note: "附件6原文为 60000 ¥/kgH2，含义待在建模中保留说明，不擅自改写。"
+  lifetime_years: 30
+
+renewable_cost:
+  wind_generation_cost_yuan_per_kwh: 0.15
+  pv_generation_cost_yuan_per_kwh: 0.12
+  wind_lifetime_years: 25
+  pv_lifetime_years: 25
+
+storage:
+  investment_yuan_per_kwh: 1000.0
+  om_yuan_per_kwh: 0.01
+  lifetime_years: 15
+  charge_efficiency: 0.90
+  discharge_efficiency: 0.90
+  self_discharge_pct_per_hour: 0.2
+
+tariff:
+  buy_peak_yuan_per_kwh: 0.8024
+  buy_flat_yuan_per_kwh: 0.6074
+  buy_valley_yuan_per_kwh: 0.3424
+  sell_wind_yuan_per_kwh: 0.3779
+  sell_pv_yuan_per_kwh: 0.3779
+
+policy:
+  self_use_ratio_min: 0.60
+  green_power_ratio_min: 0.30
+  sell_ratio_max: 0.20
+
+cost_boundary:
+  include_grid_purchase: true
+  include_export_revenue: true
+  include_renewable_generation_cost: true
+  include_electrolyzer_om_cost: true
+  include_ammonia_om_cost: true
+  include_storage_om_cost: true
+  discount_rate: null
+  residual_value_rate: null
+  capex_annualization_method: "pending"
+  capex_note: "题面未给统一贴现率；ALK/PEM 投资成本缺失，合成氨投资单位存在歧义，完整 CAPEX 口径需单列说明。"
