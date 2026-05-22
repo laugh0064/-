@@ -1,0 +1,21 @@
+project:
+  name: electrician_cup_a
+  timezone: Asia/Shanghai
+  time_horizon_hours: 24
+  time_step_hours: 1
+
+paths:
+  raw_data_dir: data/raw
+  interim_data_dir: data/interim
+  processed_data_dir: data/processed
+  results_dir: results
+  reports_dir: reports
+
+units:
+  power: MW
+  energy: MWh
+  hydrogen_mass: kg
+  ammonia_mass: t
+
+data_source:
+  external_a_problem_dir: null

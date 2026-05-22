@@ -1,0 +1,16 @@
+name: electrician-cup
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - matplotlib
+  - scipy
+  - openpyxl
+  - pyyaml
+  - pip
+  - pip:
+      - pulp
+      - pytest
+      - xlsxwriter

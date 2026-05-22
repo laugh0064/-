@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Build
+build/
+dist/
+*.egg-info/
+
+# Local logs and temporary files
+*.log
+tmp/
+
+# Raw competition materials should not be pushed to the public repository
+data/raw/*
+!data/raw/README.md
+
+# Optional local exports
+reports/logs/*.txt
