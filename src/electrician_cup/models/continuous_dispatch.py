@@ -300,8 +300,103 @@ def plot_problem3_load_rate_curves(
     dispatch_tables: dict[int, pd.DataFrame],
     output_path_without_suffix: Path,
 ) -> None:
-    """Plot representative hourly load-ratio curves for all target outputs."""
+    """Plot representative hourly load-ratio curves in a multi-panel layout."""
     import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+
+    configure_chinese_font()
+    targets = sorted(dispatch_tables.keys(), reverse=True)
+    panel_colors = ["#0F4D92", "#3775BA", "#7884B4", "#B64342", "#E4CCD8"]
+    fig, axes = plt.subplots(3, 2, figsize=(13.6, 9.2), sharex=True, sharey=True)
+    axes_flat = axes.flatten()
+
+    for idx, (target, color) in enumerate(zip(targets, panel_colors, strict=True)):
+        ax = axes_flat[idx]
+        dispatch = dispatch_tables[target]
+        hours = dispatch["hour"].to_numpy()
+        load_ratio = dispatch["r"].to_numpy()
+        active_hours = int((dispatch["r"] > 0).sum())
+        average_online_ratio = float(
+            dispatch.loc[dispatch["r"] > 0, "r"].mean() if active_hours > 0 else 0.0
+        )
+
+        ax.step(hours, load_ratio, where="mid", color=color, linewidth=2.0)
+        ax.scatter(hours, load_ratio, color=color, s=18, zorder=3)
+        ax.fill_between(hours, load_ratio, step="mid", color=color, alpha=0.12)
+        ax.axhline(0.1, color="#A8A8A8", linestyle="--", linewidth=0.9, alpha=0.9)
+        ax.set_title(f"({chr(97 + idx)}) 目标日产量 {target} t/day", fontsize=11)
+        ax.set_xticks(range(0, 24, 4))
+        ax.set_ylim(-0.02, 1.05)
+        ax.grid(True, axis="y", linestyle="--", alpha=0.25)
+        ax.text(
+            0.03,
+            0.94,
+            "\n".join(
+                [
+                    f"等效满负荷: {dispatch['r'].sum():.1f} h",
+                    f"运行小时: {active_hours} h",
+                    f"在线平均负荷率: {average_online_ratio:.2f}",
+                ]
+            ),
+            transform=ax.transAxes,
+            ha="left",
+            va="top",
+            fontsize=9.3,
+            bbox={
+                "boxstyle": "round,pad=0.25",
+                "facecolor": "white",
+                "alpha": 0.9,
+                "edgecolor": "#D8D8D8",
+            },
+        )
+
+        if idx % 2 == 0:
+            ax.set_ylabel("负荷率 / p.u.")
+        if idx >= 2:
+            ax.set_xlabel("小时")
+
+    info_ax = axes_flat[-1]
+    info_ax.axis("off")
+    info_ax.legend(
+        handles=[
+            Line2D(
+                [0],
+                [0],
+                color="#0F4D92",
+                linewidth=2.0,
+                marker="o",
+                markersize=4,
+                label="连续调节负荷率",
+            ),
+            Line2D(
+                [0],
+                [0],
+                color="#A8A8A8",
+                linewidth=0.9,
+                linestyle="--",
+                label="10% 最小负荷率",
+            ),
+        ],
+        loc="upper left",
+        fontsize=10,
+    )
+    info_ax.text(
+        0.02,
+        0.65,
+        "\n".join(
+            [
+                "代表性场景采用典型日风光曲线。",
+                "每个子图对应一个目标日产量档位。",
+                "模型约束：r(t)=0 或 0.1<=r(t)<=1。",
+            ]
+        ),
+        ha="left",
+        va="top",
+        fontsize=10.2,
+    )
+    fig.subplots_adjust(wspace=0.18, hspace=0.30)
+    save_figure_bundle(fig, output_path_without_suffix)
+    return
 
     configure_chinese_font()
     fig, ax = plt.subplots(figsize=(10, 5))

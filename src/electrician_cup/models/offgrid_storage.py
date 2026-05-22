@@ -399,6 +399,67 @@ def plot_problem4_curtailment_comparison(
     import matplotlib.pyplot as plt
 
     configure_chinese_font()
+    fig, ax = plt.subplots(figsize=(13, 5.8))
+    x = np.arange(len(without_storage))
+    width = 0.38
+    without_values = without_storage["curtail_energy_mwh"].to_numpy()
+    with_values = with_storage["curtail_energy_mwh"].to_numpy()
+    max_without = float(without_values.max())
+
+    ax.bar(
+        x - width / 2,
+        without_values,
+        width=width,
+        color="#7884B4",
+        edgecolor="#484878",
+        linewidth=0.8,
+        label="无储能弃电量",
+    )
+    ax.scatter(
+        x + width / 2,
+        with_values,
+        s=32,
+        facecolors="white",
+        edgecolors="#B64342",
+        linewidths=1.4,
+        zorder=4,
+        label="有储能弃电量",
+    )
+    ax.plot(
+        x + width / 2,
+        with_values,
+        color="#B64342",
+        linewidth=1.0,
+        alpha=0.6,
+        zorder=3,
+    )
+    ax.set_xticks(x)
+    ax.set_xticklabels(without_storage["scenario_id"], rotation=75)
+    ax.set_xlabel("场景")
+    ax.set_ylabel("弃电量 / MWh")
+    ax.set_title("问题四：24 场景弃电量对比")
+    ax.set_ylim(-0.08 * max_without, 1.08 * max_without if max_without > 0 else 1.0)
+    ax.grid(True, axis="y", linestyle="--", alpha=0.3)
+    ax.text(
+        0.985,
+        0.965,
+        "有储能方案 24 个场景弃电量均为 0 MWh",
+        transform=ax.transAxes,
+        ha="right",
+        va="top",
+        fontsize=10,
+        bbox={
+            "boxstyle": "round,pad=0.25",
+            "facecolor": "white",
+            "edgecolor": "#D8D8D8",
+            "alpha": 0.92,
+        },
+    )
+    ax.legend()
+    save_figure_bundle(fig, output_path_without_suffix)
+    return
+
+    configure_chinese_font()
     fig, ax = plt.subplots(figsize=(12, 5))
     x = np.arange(len(without_storage))
     width = 0.4
@@ -431,6 +492,43 @@ def plot_problem4_grid_vs_offgrid_cost(
         with_storage["grid_connected_cost_per_ton_yuan_per_t"] * with_storage["daily_ammonia_t"]
     ).sum() * REPRESENTATIVE_DAYS
     annual_grid_ammonia = annual_with_ammonia
+
+    values = [
+        annual_without_cost / annual_without_ammonia if annual_without_ammonia > 0 else np.nan,
+        annual_with_cost / annual_with_ammonia if annual_with_ammonia > 0 else np.nan,
+        annual_grid_cost / annual_grid_ammonia if annual_grid_ammonia > 0 else np.nan,
+    ]
+    fig, ax = plt.subplots(figsize=(8.6, 6.6))
+    colors = ["#7884B4", "#E4CCD8", "#0F4D92"]
+    labels = ["离网无储能", "离网有储能", "并网同产量参考"]
+
+    def format_pct(pct: float) -> str:
+        return f"{pct:.1f}%"
+
+    _, texts, autotexts = ax.pie(
+        values,
+        startangle=110,
+        counterclock=False,
+        colors=colors,
+        labels=labels,
+        autopct=format_pct,
+        labeldistance=1.08,
+        pctdistance=0.68,
+        wedgeprops={"edgecolor": "white", "linewidth": 1.2},
+        textprops={"fontsize": 10},
+    )
+    for text in texts:
+        text.set_fontsize(10.5)
+    for autotext in autotexts:
+        autotext.set_color("white")
+        autotext.set_fontsize(11)
+        autotext.set_weight("bold")
+
+    ax.set_title("问题四：并网与离网经济性对比饼图")
+    fig.text(0.5, 0.03, "对应年加权吨氨成本见扇区面积占比与结果表。", ha="center", fontsize=10)
+    ax.axis("equal")
+    save_figure_bundle(fig, output_path_without_suffix)
+    return
 
     labels = ["离网无储能", "离网有储能", "并网等产量参考"]
     values = [

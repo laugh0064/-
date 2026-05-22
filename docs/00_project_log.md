@@ -388,3 +388,33 @@
 ### 下一步计划
 - 运行测试并检查 Git 状态。
 - 完成最终提交并推送到 GitHub 远程仓库。
+## 2026-05-22 15:50
+### 完成内容
+- 新建 `paper/` 目录并生成论文 Word 初稿 `paper/电工杯A题论文.docx`
+- 编写 `scripts/generate_paper.py`，实现从结果 CSV 自动生成正文、表格并通过 Word COM 插入 SVG 图表
+- 将问题三、问题四近期修正后的图表纳入论文正文
+
+### 修改文件
+- `scripts/generate_paper.py`
+- `paper/README.md`
+- `paper/电工杯A题论文.docx`
+- `reports/figures/problem3_load_rate_curves.*`
+- `reports/figures/problem4_curtailment_comparison.*`
+- `reports/figures/problem4_grid_vs_offgrid_cost.*`
+
+### 建模决策
+- 论文结构按参考 PDF 的竞赛论文章节组织，不直接套用 Nature 类技能模板
+- 图表统一使用项目内现成 SVG 文件，避免论文与结果目录脱节
+- 由于旧版 `.doc` 模板在当前环境下无法稳定通过 COM 打开，版式按参考 PDF 和竞赛常规中文论文格式重建
+
+### 遇到的问题
+- Windows 中文路径与旧 `.doc` 模板导致 Word COM 读取不稳定
+- SVG 替换初版存在常量缺失和插图定位偏移问题
+
+### 解决方式
+- 通过脚本化重建正文版式，避免依赖不可稳定读取的旧模板
+- 将 SVG 插图逻辑改为基于 `Selection.Find` 的原位替换，并使用显式数值常量完成 Word COM 控制
+
+### 下一步计划
+- 检查论文细节排版和图表展示效果
+- 提交并推送本轮论文与图表修正
