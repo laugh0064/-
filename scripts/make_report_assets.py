@@ -25,7 +25,7 @@ from electrician_cup.models.optimization_utils import (
 EXCEL_EXPORT_CREATED_AT = datetime(2026, 1, 1, 0, 0, 0)
 REPRESENTATIVE_DAYS = int(BASE_PARAMETERS["representative_days_per_scene"])
 REPRESENTATIVE_YEAR_DAYS = int(BASE_PARAMETERS["representative_year_days"])
-STORAGE_SELECTION_RULE = "最大弃电场景下，使日产氨量达到上限的最小储能容量"
+STORAGE_SELECTION_RULE = "正储能容量中吨氨成本最低的容量（经济最优正容量）"
 
 
 def load_required_csv(path: Path) -> pd.DataFrame:
@@ -132,55 +132,46 @@ def build_problem4_annual_summary() -> pd.DataFrame:
     """Build annualized comparison records for problem four."""
     without_storage = load_required_csv(RESULTS_DIR / "problem4" / "offgrid_without_storage.csv")
     with_storage = load_required_csv(RESULTS_DIR / "problem4" / "offgrid_with_storage.csv")
+    grid_reference = load_required_csv(RESULTS_DIR / "problem4" / "offgrid_grid_reference_economic.csv")
+    annual_mode_summary = load_required_csv(RESULTS_DIR / "problem4" / "annual_mode_summary.csv")
     max_curtail_scenario_id = str(
         without_storage.loc[without_storage["curtail_energy_mwh"].idxmax(), "scenario_id"]
     )
 
-    rows = [
-        summarize_problem4_mode(
-            without_storage,
-            label="离网无储能",
-            storage_selection_rule="不适用",
-            reference_scenario_id=max_curtail_scenario_id,
-        ),
-        summarize_problem4_mode(
-            with_storage,
-            label="离网有储能",
-            storage_selection_rule=STORAGE_SELECTION_RULE,
-            reference_scenario_id=max_curtail_scenario_id,
-        ),
+    frame_by_mode = {
+        "离网无储能": without_storage,
+        "离网有储能（经济最优）": with_storage,
+        "联网运行（同产量参考）": grid_reference,
+    }
+    selections = [
+        ("离网无储能", "离网无储能", "不适用"),
+        ("离网有储能（经济最优）", "离网有储能", STORAGE_SELECTION_RULE),
+        ("联网运行（同产量参考）", "并网同产量参考", "与离网有储能（经济最优）相同年产量下的并网参考成本"),
     ]
-
-    annual_grid_ammonia_t = annualize_daily_value(with_storage["daily_ammonia_t"], REPRESENTATIVE_DAYS)
-    annual_grid_cost_yuan = float(
-        (
-            with_storage["grid_connected_cost_per_ton_yuan_per_t"]
-            * with_storage["daily_ammonia_t"]
-            * REPRESENTATIVE_DAYS
-        ).sum()
-    )
-    rows.append(
-        {
-            "mode": "并网同产量参考",
-            "battery_capacity_mwh": 0.0,
-            "reference_scenario_id": max_curtail_scenario_id,
-            "storage_selection_rule": "与离网有储能结果等产量的并网参考成本",
-            "annual_ammonia_t": annual_grid_ammonia_t,
-            "annual_cost_yuan": annual_grid_cost_yuan,
-            "cost_per_ton_yuan_per_t": annual_grid_cost_yuan / annual_grid_ammonia_t
-            if annual_grid_ammonia_t > 0
-            else np.nan,
-            "annual_re_energy_mwh": np.nan,
-            "annual_load_energy_mwh": np.nan,
-            "annual_curtail_energy_mwh": np.nan,
-            "annual_shortage_energy_mwh": 0.0,
-            "annual_shortage_hours": 0,
-            "annual_storage_throughput_mwh": np.nan,
-            "weighted_re_utilization_ratio": np.nan,
-            "avg_capacity_utilization_ratio": rows[1]["avg_capacity_utilization_ratio"],
-            "weighted_load_served_ratio": 1.0,
-        }
-    )
+    rows = []
+    for source_mode, target_mode, selection_rule in selections:
+        source_row = annual_mode_summary.loc[annual_mode_summary["mode"] == source_mode].iloc[0]
+        source_frame = frame_by_mode[source_mode]
+        rows.append(
+            {
+                "mode": target_mode,
+                "battery_capacity_mwh": float(source_row["battery_capacity_mwh"]),
+                "reference_scenario_id": max_curtail_scenario_id,
+                "storage_selection_rule": selection_rule,
+                "annual_ammonia_t": float(source_row["annual_ammonia_t"]),
+                "annual_cost_yuan": float(source_row["annual_cost_yuan"]),
+                "cost_per_ton_yuan_per_t": float(source_row["cost_per_ton_yuan_per_t"]),
+                "annual_re_energy_mwh": float(source_row["annual_re_energy_mwh"]),
+                "annual_load_energy_mwh": annualize_daily_value(source_frame["load_energy_mwh"], REPRESENTATIVE_DAYS),
+                "annual_curtail_energy_mwh": float(source_row["annual_curtail_energy_mwh"]),
+                "annual_shortage_energy_mwh": float(source_row["annual_shortage_energy_mwh"]),
+                "annual_shortage_hours": int(source_row["annual_shortage_hours"]),
+                "annual_storage_throughput_mwh": float(source_row["annual_storage_throughput_mwh"]),
+                "weighted_re_utilization_ratio": float(source_row["annual_re_utilization_ratio"]),
+                "avg_capacity_utilization_ratio": float(source_row["annual_capacity_utilization_ratio"]),
+                "weighted_load_served_ratio": float(source_row["annual_load_served_ratio"]),
+            }
+        )
     return pd.DataFrame(rows)
 
 

@@ -273,6 +273,21 @@ def build_problem4_capacity_sweep() -> dict[str, object]:
         index=False,
         encoding="utf-8-sig",
     )
+    economic_frame.to_csv(
+        PROBLEM4_DIR / "offgrid_with_storage.csv",
+        index=False,
+        encoding="utf-8-sig",
+    )
+    scenario_summary = without_storage.merge(
+        economic_frame,
+        on=["scenario_id", "wind_scenario", "pv_scenario"],
+        suffixes=("_without_storage", "_with_storage"),
+    )
+    scenario_summary.to_csv(
+        PROBLEM4_DIR / "scenario_summary.csv",
+        index=False,
+        encoding="utf-8-sig",
+    )
 
     max_without_dispatch = build_without_storage_dispatch(max_curtail_base)
     max_without_dispatch.to_csv(
@@ -332,8 +347,8 @@ def main() -> int:
     problem2 = run_problem2()
     problem3 = run_problem3()
     problem4 = run_problem4()
-    build_report_assets()
     extended_problem4 = build_problem4_capacity_sweep()
+    build_report_assets()
 
     payload = {
         "problem1_cost_per_ton_yuan_per_t": float(problem1["daily_summary"]["cost_per_ton_yuan_per_t"].iloc[0]),

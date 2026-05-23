@@ -323,14 +323,19 @@ def build_result_consistency_report(context: dict[str, object], issues: list[str
 
 
 def build_conflict_report(context: dict[str, object]) -> str:
-    """Build the conflict report between legacy and final paper assets."""
+    """Build the conflict report between the mainline and technical problem-four assets."""
 
-    legacy_problem4 = pd.read_csv(PROJECT_ROOT / "results" / "problem4" / "offgrid_with_storage.csv")
+    current_problem4 = pd.read_csv(PROJECT_ROOT / "results" / "problem4" / "offgrid_with_storage.csv")
     technical = context["problem4_with_storage_technical"]
     economic = context["problem4_with_storage_economic"]
-    legacy_is_technical = np.allclose(
-        legacy_problem4["daily_ammonia_t"].to_numpy(),
+    current_is_technical = np.allclose(
+        current_problem4["daily_ammonia_t"].to_numpy(),
         technical["daily_ammonia_t"].to_numpy(),
+        atol=1e-6,
+    )
+    current_is_economic = np.allclose(
+        current_problem4["daily_ammonia_t"].to_numpy(),
+        economic["daily_ammonia_t"].to_numpy(),
         atol=1e-6,
     )
     lines = [
@@ -338,8 +343,8 @@ def build_conflict_report(context: dict[str, object]) -> str:
         "",
         "## 1. 已识别的口径冲突",
         "",
-        "- 旧版问题四主结果文件 `results/problem4/offgrid_with_storage.csv` 对应的是“技术最优储能容量”口径，而不是最终论文主线采用的“经济最优正储能容量”口径。",
-        f"- 复核结果：旧版 `offgrid_with_storage.csv` 与新增 `offgrid_with_storage_technical.csv` {'一致' if legacy_is_technical else '不一致'}。",
+        "- 当前问题四主结果文件 `results/problem4/offgrid_with_storage.csv` 已切换为“经济最优正储能容量”口径。",
+        f"- 复核结果：主结果文件与 `offgrid_with_storage_economic.csv` {'一致' if current_is_economic else '不一致'}；与 `offgrid_with_storage_technical.csv` {'一致' if current_is_technical else '不一致'}。",
         f"- 最终论文主线采用 `10 MWh` 的经济最优正容量，其年加权吨氨成本为 `{fmt(mode_row(context['problem4_mode_summary'], '离网有储能（经济最优）')['cost_per_ton_yuan_per_t'])} 元/t`；技术最优 `160 MWh` 的对应值为 `{fmt(mode_row(context['problem4_mode_summary'], '离网有储能（技术最优）')['cost_per_ton_yuan_per_t'])} 元/t`。",
         "- 旧版问题二图 `reports/figures/problem2_schedule_heatmap.png` 为热力图展示，不符合参考论文中图 6-8 的横向时段安排表达方式；最终论文图已改为甘特式横向条形图 `fig6_8_problem2_schedule_gantt`。",
         "- 旧版文字材料中存在将问题二、问题三的结论直接由典型日外推到全年 24 场景的表述风险；最终草稿已把典型日与全年口径分开书写。",
@@ -350,11 +355,11 @@ def build_conflict_report(context: dict[str, object]) -> str:
         "- 问题三：全年 24 场景与问题二同口径比较，不再用典型日代替全年结论。",
         "- 问题四：正文主线采用经济最优正容量，技术最优容量作为补充说明，两者同时保留。",
         "",
-        "## 3. 新旧问题四结果对比",
+        "## 3. 问题四主线与技术口径对比",
         "",
-        f"- 旧版/技术最优方案年产氨量：`{fmt(float(technical['annual_ammonia_t'].sum()), 3)} t`。",
-        f"- 新版正文主线（经济最优）年产氨量：`{fmt(float(economic['annual_ammonia_t'].sum()), 3)} t`。",
-        f"- 新版正文主线相对无储能的吨氨成本增量：`{fmt(mode_row(context['problem4_mode_summary'], '离网有储能（经济最优）')['cost_per_ton_yuan_per_t'] - mode_row(context['problem4_mode_summary'], '离网无储能')['cost_per_ton_yuan_per_t'])} 元/t`。",
+        f"- 技术最优方案年产氨量：`{fmt(float(technical['annual_ammonia_t'].sum()), 3)} t`。",
+        f"- 当前主线（经济最优）年产氨量：`{fmt(float(economic['annual_ammonia_t'].sum()), 3)} t`。",
+        f"- 当前主线相对无储能的吨氨成本增量：`{fmt(mode_row(context['problem4_mode_summary'], '离网有储能（经济最优）')['cost_per_ton_yuan_per_t'] - mode_row(context['problem4_mode_summary'], '离网无储能')['cost_per_ton_yuan_per_t'])} 元/t`。",
     ]
     return "\n".join(lines)
 
